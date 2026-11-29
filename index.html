@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142d26">
-<meta name="description" content="Make 18 tough calls and discover whose climate leadership style your decisions most resemble.">
+<meta name="description" content="Decide how to respond to 18 situations inspired by the work of climate researchers, campaigners and negotiators.">
 <title>Field Notes | The Guardians of Our Planet</title>
 <style>
 :root{color-scheme:light;--paper:#f3f2e7;--card:#fffdf5;--dark:#142d26;--forest:#215840;--moss:#dce5c9;--lime:#d8eb89;--ink:#192e26;--muted:#4b6155;--line:#ccd4c0;--rust:#a64f35;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -52,7 +52,8 @@ progress::-moz-progress-bar{background:var(--forest)}
 .scenario{padding:1.45rem 1.7rem 1.25rem;background:var(--moss);border-radius:15px;border-left:5px solid var(--forest);margin-bottom:1.15rem}
 .scenario .eyebrow{color:var(--forest);margin-bottom:.45rem}
 .scenario h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.65rem}
-.scenario p:last-child{margin:0;max-width:70ch}
+.scenario p:last-child{margin:0;max-width:70ch;line-height:1.62}
+.why-list a{display:inline-block;margin-top:.35rem;font-size:.875rem}
 fieldset{margin:0;padding:0;border:0;min-inline-size:0}
 legend{padding:0;font-weight:800;margin-bottom:.6rem;font-size:1.07rem}
 .options{display:grid;gap:.55rem}
@@ -114,9 +115,9 @@ details summary{font-weight:750;cursor:pointer}
     <div>
       <p class="eyebrow">Field Notes</p>
       <h1 id="welcome-title">When it’s your call.</h1>
-      <p class="intro">A room gets taken away. A promise falls through. One fix will help some people more than others. What would you do?</p>
+      <p class="intro">If your city had money for only one flood defence, who would you protect first? You’ll make decisions like this throughout the game, drawing on the kinds of problems climate researchers and activists have had to work through.</p>
       <button class="primary" id="start" type="button">Start the game</button>
-      <p class="helper">18 decisions · About 5 minutes</p>
+      <p class="helper">18 decisions, about 7 minutes</p>
     </div>
   </section>
   <section class="game" id="game" hidden aria-labelledby="scenario-title">
@@ -138,11 +139,12 @@ details summary{font-weight:750;cursor:pointer}
       <section class="panel"><h2>Why you matched</h2><p id="result-bridge"></p><ul id="why-list" class="why-list"></ul></section>
       <section class="panel"><h2>Greta or Christiana?</h2><p id="duel-call" class="duel-call"></p><div class="duel-names"><span>Greta Thunberg</span><span>Christiana Figueres</span></div><div id="duel-axis" class="duel-axis" aria-hidden="true"><span class="duel-dot"></span></div><p class="duel-detail" id="duel-detail"></p></section>
       <section class="panel graph">
-        <div class="traits"><h2>Your decision map</h2><p>The midpoint marks a neutral score. A longer bar means you picked that priority more often when it competed with others.</p><ul id="trait-list" class="score-list"></ul></div>
-        <div><h2>All six matches</h2><p>Higher scores mean closer alignment with the approach shown here.</p><ul id="match-list" class="score-list"></ul></div>
+        <div class="traits"><h2>Your decision map</h2><p>A longer bar means you gave that priority more weight when you had to choose between different ways of tackling a problem.</p><ul id="trait-list" class="score-list"></ul></div>
+        <div><h2>All six matches</h2><p>The higher the score, the more your choices resembled the way that person approaches their work.</p><ul id="match-list" class="score-list"></ul></div>
       </section>
     </div>
-    <details class="details"><summary>How scoring works and where the profiles come from</summary><p>Each answer changes several scores relative to the other choices in that question. Your pattern across all 18 decisions is compared with six profiles based on documented public work. Scores are independent and can be close. They describe your choices in this game.</p><ul id="sources"></ul></details>
+    <details class="details"><summary>How the game works</summary><p>Each answer tells us what you gave more weight to in that particular situation. We compare your choices across the game with six profiles based on their public work, so two people can score close to each other on the same set of answers.</p><ul id="sources"></ul></details>
+    <details class="details"><summary>Real climate work behind the scenarios</summary><p>The situations in the game are invented, but the methods and disagreements come from real climate and environmental work.</p><ul id="climate-work"></ul></details>
     <div class="end-actions"><button type="button" class="secondary" id="restart">Play again</button></div>
   </section>
 </main>
@@ -161,141 +163,173 @@ const dimensions = [
 const people = [
  {id:'greta',name:'Greta Thunberg',style:'Public pressure',initial:'GT',color:'#b8643d',signature:[9,9,7,5,6,1,1,3],contrast:[1,0],
   about:'Thunberg turned a school strike into a wider platform for young people and used public scrutiny to press leaders on promises and delay.',
-  bridge:'You used visibility and deadlines to make delay harder to defend.',
+  bridge:'When a promise was at risk of slipping, you tended to make the deadline and the people responsible for it visible.',
   source:['Yale · The Greta Thunberg Effect','https://climatecommunication.yale.edu/publications/the-greta-thunberg-effect/']},
  {id:'medha',name:'Medha Patkar',style:'Rights and resistance',initial:'MP',color:'#a34e3d',signature:[6,7,10,8,4,1,3,6],contrast:[2,3],
   about:'With the Narmada Bachao Andolan, Patkar organised with communities affected by dam projects and pressed for their rights and rehabilitation.',
-  bridge:'You treated the costs borne by vulnerable groups as a condition of going ahead.',
+  bridge:'Before backing a plan, you kept coming back to who would pay for it or lose something they depend on.',
   source:['Right Livelihood · Narmada Bachao Andolan','https://rightlivelihood.org/the-change-makers/find-a-laureate/medha-patkar-and-baba-amte-narmada-bachao-andolan/']},
  {id:'sunita',name:'Sunita Narain',style:'Evidence into policy',initial:'SN',color:'#596f83',signature:[3,7,8,4,10,4,5,9],contrast:[4,7],
   about:'Narain has used research and advocacy at the Centre for Science and Environment to inform policy on pollution, water and other environmental issues.',
-  bridge:'You used evidence, review and clear rules to decide what should change.',
+  bridge:'You often asked what the evidence could actually tell you, then looked for a rule the people in charge could stick to.',
   source:['World Bank · Sunita Narain','https://live.worldbank.org/en/experts/s/sunita-narain']},
  {id:'boyan',name:'Boyan Slat',style:'Engineering and iteration',initial:'BS',color:'#387078',signature:[5,2,2,2,9,10,4,7],contrast:[5,4],
   about:'Slat founded The Ocean Cleanup, which develops and tests technology to intercept plastic in rivers and remove it from oceans.',
-  bridge:'You made room for small tests, measured their results and held off on scaling until the approach worked.',
+  bridge:'When you weren’t sure a fix would work, you tended to try it on a small scale first so you could change it before spending more.',
   source:['The Ocean Cleanup · About','https://theoceancleanup.com/about/']},
  {id:'hindou',name:'Hindou Oumarou Ibrahim',style:'Community-led knowledge',initial:'HI',color:'#777341',signature:[3,3,8,10,7,5,7,6],contrast:[3,2],
   about:'Ibrahim has brought Indigenous knowledge into environmental decision-making, including through participatory mapping with local communities in Chad.',
-  bridge:'You handed meaningful decisions to the people with lived experience and made room for what they know.',
+  bridge:'You often asked the people living with a problem to help decide what to do about it, because they knew things an outside team could miss.',
   source:['United Nations · Hindou Oumarou Ibrahim','https://unpartnerships.un.org/hindou-ibrahim']},
  {id:'figueres',name:'Christiana Figueres',style:'Diplomacy and coalition building',initial:'CF',color:'#377353',signature:[3,4,5,5,5,3,10,10],contrast:[6,7],
   about:'As UN climate chief, Figueres helped build the coalition behind the Paris Agreement and a continuing process for governments to update their commitments.',
-  bridge:'You looked for a deal that different groups could live with and a way to keep them committed.',
+  bridge:'You often went looking for an agreement the different groups would actually keep after the meeting was over.',
   source:['Harvard Law School · Collective leadership and Paris','https://www.pon.harvard.edu/daily/leadership-skills-daily/collective-leadership-and-the-paris-climate-change-agreement/']}
 ];
 
-// Every choice moves several dimensions. Each question subtracts its own
-// average signal so choosing among four plausible options shows a trade-off.
+const climateWork = {
+  cities: ['IPCC · How cities can adapt to climate change','https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/'],
+  attribution: ['World Weather Attribution · How scientists study extreme weather','https://www.worldweatherattribution.org/methods/'],
+  paris: ['UN Climate Change · How countries set and update their climate plans','https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs'],
+  rights: ['UNICEF · The youth climate complaint','https://www.unicef.org/vietnam/press-releases/16-children-including-greta-thunberg-file-landmark-complaint-united-nations'],
+  dams: ['Right Livelihood · The Save the Narmada Movement','https://rightlivelihood.org/the-change-makers/find-a-laureate/medha-patkar-and-baba-amte-narmada-bachao-andolan/'],
+  water: ['Centre for Science and Environment · Sunita Narain’s water work','https://www.cseindia.org/page/sunita-narain'],
+  mapping: ['United Nations · Hindou Oumarou Ibrahim’s community mapping','https://unpartnerships.un.org/hindou-ibrahim'],
+  rivers: ['The Ocean Cleanup · Testing and deploying river interceptors','https://theoceancleanup.com/rivers/'],
+  alerts: ['World Meteorological Organization · Early Warnings for All','https://wmo.int/activities/early-warnings-all'],
+  energy: ['IPCC · Cutting emissions from energy systems','https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-6/'],
+  finance: ['UN Climate Change · Introduction to climate finance','https://unfccc.int/topics/introduction-to-climate-finance']
+};
+
+// Each choice combines a few priorities. The points stay out of view
+// during play, so the choices read as decisions rather than score buttons.
 const questions = [
- ['First move','The key to the hall','A neighbourhood hall has one evening left each week. A popular dance class and a small homework club both need it. A booking is due tomorrow.',
-  'What do you do before the booking closes?',[
-   ['Give each group one trial evening and compare who could actually attend.','You tried both arrangements before committing.',{4:2,5:3,2:1}],
-   ['Offer alternating weeks if both groups can agree on a date to revisit it.','You offered a deal with a built-in review.',{6:3,7:2,5:1}],
-   ['Ask the families with the fewest alternatives which nights would work, then give them first claim.','You prioritised the people with the fewest alternatives.',{2:3,3:2,0:1}],
-   ['Have the committee publish its choice and reasons before the slot is locked in.','You made the decision visible before it became final.',{1:3,0:2,4:1}]]],
- ['Belief under pressure','The generous average','A new canteen rule would lower the average lunch price. A small group with dietary restrictions would pay more because their meals cost extra to make.',
-  'What would make the rule acceptable to you?',[
-   ['A price cap for those meals, even if everyone else saves a little less.','You protected people carrying a disproportionate cost.',{2:3,7:2,1:1}],
-   ['A short pilot with a check on what each group pays before any permanent change.','You asked to see who actually benefits in a trial.',{4:3,5:2,2:1}],
-   ['A priced proposal that the affected students help write and the canteen can afford.','You gave affected students a role in designing a workable plan.',{3:3,6:2,2:1}],
-   ['A published rule that triggers a fresh decision if any group’s prices rise.','You backed an enforceable trigger and open reporting.',{1:3,7:2,0:1}]]],
- ['Evidence check','The official clock','A repair service says the average wait is down. Customers say the clock only starts after a technician accepts the job, leaving out several days.',
-  'You can request one change this week. Which one?',[
-   ['Log the waiting time from the first call as well as from technician acceptance.','You fixed the measurement that hid part of the wait.',{4:3,1:2,7:1}],
-   ['Let customers who waited the longest help define when a case should count as open.','You invited affected people to define the measure.',{3:3,2:2,4:1}],
-   ['Run the old and new intake systems side by side for a week and compare full waits.','You compared two versions in a live test.',{5:3,4:2,0:1}],
-   ['Get the desk and repair team to agree on one clock and report it at every meeting.','You secured a shared rule that teams could keep using.',{6:3,7:2,4:1}]]],
- ['Setback','One missing signature','A library can extend its hours if five partner groups sign a joint staffing plan. A sixth group wants a role, but it can’t commit to every month.',
-  'How do you handle the gap?',[
-   ['Open the extra hours on a trial rota and let the sixth group opt into selected dates.','You kept the project moving with a reversible test.',{5:3,0:2,6:1}],
-   ['Leave the group a seat in the review and agree on a smaller monthly obligation it can keep.','You built participation around a workable commitment.',{6:3,7:2,3:1}],
-   ['Ask members who rely on the sixth group what would prevent them from losing access.','You worked from the access needs of the people at risk.',{2:3,3:2,4:1}],
-   ['Publish which dates each group has covered and invite people to fill the gaps by Friday.','You made the remaining gaps visible and time-bound.',{1:3,0:2,6:1}]]],
- ['Resource trade-off','Two weeks of repairs','You have enough money to make temporary repairs at several busy bus stops or fully rebuild one stop. The worst one serves fewer passengers, including those with mobility needs.',
-  'What do you pay for first?',[
-   ['Rebuild the stop that people currently struggle to use, then publish the next stops due.','You gave priority to accessibility and made the queue visible.',{2:3,1:2,7:1}],
-   ['Fit the quick fixes at two different stops and track which parts last.','You funded a test before expanding the repair.',{5:3,4:2,0:1}],
-   ['Ask riders at the hardest stops to rank the barriers, then let that ranking guide spending.','You gave regular users control over what counts as urgent.',{3:3,4:2,2:1}],
-   ['Make a joint plan with the bus operator and road crew so each can fund part of a permanent fix.','You assembled a funding agreement that could last.',{6:3,7:2,2:1}]]],
- ['Public communication','The unfinished report','Your team promised to report on a failed fundraiser. The cause matters, but sharing early findings might embarrass volunteers and future partners.',
-  'What do you put in the first update?',[
-   ['A brief timeline of what was promised, what fell short and a date for a full response.','You disclosed the shortfall promptly and set a deadline.',{1:3,0:2,7:1}],
-   ['The records you’ve checked, the gaps and the steps you’re taking to verify them.','You separated verified findings from open questions.',{4:3,1:2,7:1}],
-   ['A summary approved by volunteers and donors that includes what each group will do next.','You used the update to secure shared next steps.',{6:3,7:2,3:1}],
-   ['The experiences of people who lost support and a chance for them to correct the account.','You gave people who lost out a say in how the story was told.',{2:3,3:2,1:1}]]],
- ['First move','The staircase shortcut','A building manager wants to close an old entrance to stop parcels disappearing. The alternative entrance has steps. You get ten minutes with the manager.',
-  'What do you ask for?',[
-   ['A review of when and where parcels disappear before any access changes.','You checked whether the proposed fix matched the problem.',{4:3,7:2,2:1}],
-   ['A temporary staffed entrance and a two-week check of access and missing parcels.','You tested a reversible response under real conditions.',{5:3,0:2,4:1}],
-   ['A rule that keeps both entrances open until people who need step-free access agree on an equivalent route.','You made access a condition and gave affected people a say.',{2:3,3:2,7:1}],
-   ['A decision posted today with the reason, start date and a way to raise access concerns.','You made a time-sensitive decision open to challenge.',{1:3,0:2,2:1}]]],
- ['Belief under pressure','The exception that works','A tutoring scheme is meeting most of its targets. One branch breaks a scheduling rule to serve pupils who work after school, and its results are strong.',
-  'What should happen to the exception?',[
-   ['Let the branch keep it and invite other branches to adopt it if they meet the same conditions.','You looked for a rule that could accommodate different needs.',{7:3,6:2,2:1}],
-   ['Ask the pupils and tutors there to write the conditions under which the exception can work.','You put the branch’s lived experience into the rulemaking.',{3:3,2:2,7:1}],
-   ['Trial it at two other branches and check attendance and dropout rates.','You checked whether an unusually good result could be repeated.',{5:3,4:2,7:1}],
-   ['Publish the exception and ask the scheme to justify retaining the old rule.','You put the burden of explaining the rule on its owners.',{1:3,0:2,4:1}]]],
- ['Evidence check','One map, two versions','A delivery team’s map routes drivers through an alley that looks open. Residents say the gate is locked during school pickup, but drivers have conflicting reports.',
+ ['Heat research','Which streets get help before summer?',
+  'Your city wants to put shade and drinking water where they’ll do the most good, but the official weather station is at the airport and can’t tell you which streets get hottest. Volunteers offer to measure temperatures around town, and the council has asked what it should do with the small budget it can spend this summer.',
+  'What would you ask the council to do first?',[
+   ['Try shade on two very different streets and measure how much cooler each one gets at the busiest time of day.','You wanted to see how much shade helped under real conditions before buying more of it.',{4:2,5:3,2:1}],
+   ['Get the health, roads and parks departments to agree which sites each will cover and who will maintain them.','You wanted departments to split up the work and agree who would look after it.',{6:3,7:2,5:1}],
+   ['Start with outdoor workers and residents who have nowhere cool to go, and let them help pick the first sites.','You put people with fewer ways to get out of the heat at the front of the queue.',{2:3,3:2,0:1}],
+   ['Ask the council to publish where it will act this summer, with dates people can check as the heat sets in.','You wanted residents to be able to tell whether the council was acting before summer.',{1:3,0:2,4:1}]],'cities'],
+ ['Fairness','When a clean energy project costs people their homes',
+  'A proposed hydroelectric dam could replace some electricity from coal, but its reservoir would flood several villages. The developer says it will compensate landowners, which leaves out families who rent their homes or earn a living fishing the river.',
+  'If you could put one condition on approval, what would it be?',[
+   ['Make the developer show how renters and fishing families will replace what they lose, and hold approval until that’s covered.','You made protection for families who would lose their homes or livelihoods a condition of approval.',{2:3,7:2,1:1}],
+   ['Commission an independent comparison of the dam and other ways to supply the same electricity, including their costs to local families.','You asked for an independent comparison that counted the costs people would face.',{4:3,5:2,2:1}],
+   ['Give representatives chosen by the villages a seat at the table with the authority to change the plan.','You wanted villagers to have enough authority to change the project itself.',{3:3,6:2,2:1}],
+   ['Publish the list of people who qualify for compensation and hold a hearing before a final decision is made.','You made the compensation rules public while people still had time to challenge them.',{1:3,7:2,0:1}]],'dams'],
+ ['Climate science','How much did climate change affect the heatwave?',
+  'You’re helping a research team study a recent heatwave. The first analysis suggests that warming made it more likely, but part of the team’s temperature record is missing and a reporter wants an answer today.',
+  'What should the team do before the interview?',[
+   ['Say what the first analysis suggests, explain the gap in the record and tell the reporter when you expect to know more.','You wanted to share a timely answer and be clear about what the team still had to check.',{1:3,0:2,7:1}],
+   ['Talk to residents and health workers about when the heat did the most damage, then check whether your analysis covers those hours.','You used people’s experience to check whether the study was measuring the right part of the heatwave.',{3:3,2:2,4:1}],
+   ['Run the analysis with a second temperature record and compare the two estimates before quoting a number.','You wanted a second analysis before giving the reporter a figure.',{5:3,4:2,0:1}],
+   ['Agree with weather and health agencies on a common way to describe the event so their public advice makes sense together.','You worked toward a common explanation people could hear from several agencies.',{6:3,7:2,4:1}]],'attribution'],
+ ['Negotiation','A climate agreement that some countries won’t sign',
+  'You’re helping put together a climate agreement. Several governments want every country to cut emissions by the same percentage, but some poorer countries say the cost would be too high unless wealthier countries help pay for the change.',
+  'What would you put forward at the next meeting?',[
+   ['Ask countries that are ready to test one part of the proposal to share what it costs before everyone commits.','You suggested testing what governments could do before asking all of them to sign on.',{5:3,0:2,6:1}],
+   ['Let governments set their own targets, but get them to agree to publish progress and come back regularly with stronger plans.','You gave countries room to set their targets and asked them to return with stronger plans.',{6:3,7:2,3:1}],
+   ['Ask the countries that can least afford the cuts what kind of support would make the agreement realistic for them.','You started with what the countries facing the toughest financial constraints said they needed.',{2:3,3:2,4:1}],
+   ['Ask every government to put its proposed cuts and funding on the record before the talks end.','You wanted people outside the talks to see exactly what each government was offering.',{1:3,0:2,6:1}]],'paris'],
+ ['Adaptation funding','One flood budget, two very different risks',
+  'A riverfront city can pay for one big flood project this year. Protecting the business district would prevent more damage in money terms, but families in a lower-income neighbourhood have been flooded repeatedly and many couldn’t afford to move even if they wanted to.',
+  'Where would you put the money first?',[
+   ['Start in the neighbourhood where flooding leaves families with the fewest options, and publish the criteria for choosing it.','You judged the project by what a flood would mean for the people living there.',{2:3,1:2,7:1}],
+   ['Try a smaller flood measure at both sites before committing the budget, so you can compare how much each helps.','You wanted evidence from both sites before spending most of the money in one place.',{5:3,4:2,0:1}],
+   ['Give residents from both areas a say in deciding what the project should protect, including homes and routes to schools.','You asked residents to help decide what the city should count as worth protecting.',{3:3,4:2,2:1}],
+   ['Get businesses to help pay for protection in their district so the public budget can cover more of the residential work.','You tried to make the budget go further by bringing businesses into the funding agreement.',{6:3,7:2,2:1}]],'cities'],
+ ['Public communication','What do you tell people when the emissions numbers disappoint?',
+  'A city promised to cut emissions, but the draft annual report shows that they barely fell. Some people on the council want to wait until they can announce new measures, even though residents were told they’d get the figures this week.',
+  'What would you say in this week’s update?',[
+   ['Publish the figures and the original target together, and give a date for the council’s response.','You wanted the public to see the size of the missed target before the council announced its next plan.',{1:3,0:2,7:1}],
+   ['Show which figures you’ve verified and explain what still needs checking before you say why emissions stayed high.','You made it clear which conclusions the figures could support at that point.',{4:3,1:2,7:1}],
+   ['Ask the transport, housing and energy teams to explain the numbers together and name a change each can deliver.','You used the report to get several departments to take responsibility for what happens next.',{6:3,7:2,3:1}],
+   ['Ask residents in the areas most affected by pollution what they want explained, then make sure the report answers them.','You let the people living with the pollution shape what the council had to answer for.',{2:3,3:2,1:1}]],'paris'],
+ ['Environmental engineering','A river barrier that also has to let boats through',
+  'Your team is testing a floating barrier that catches plastic before it reaches the sea. It works in dry weather, but nobody is sure how it will behave during monsoon floods, and fishers say the current design could block their boats.',
+  'What would you do before installing a permanent barrier?',[
+   ['Measure the river flow, map where boats pass and calculate what the barrier would have to withstand in a flood.','You wanted to know what the river and boat traffic would demand of the design.',{4:3,7:2,2:1}],
+   ['Test a removable section in changing river conditions and stop the trial if boats can’t get past it safely.','You pushed for a test that could be stopped if it got in people’s way.',{5:3,0:2,4:1}],
+   ['Give the fishers a say in where it goes and agree that a safe passage must stay open before installation can begin.','You made safe access for people who use the river part of the design decision.',{2:3,3:2,7:1}],
+   ['Have the river authority publish the safety limits and say who will remove the barrier if conditions go beyond them.','You wanted everyone to know who was responsible if the barrier became unsafe.',{1:3,0:2,2:1}]],'rivers'],
+ ['Climate and water','When a village wants to keep its own water rules',
+  'A drought programme offers money for village water tanks, but its standard design assumes most of the rain falls steadily. One village says that its older system fills several small ponds during sudden downpours and has asked to use the money to repair those instead.',
+  'How would you handle the village’s request?',[
+   ['Let villages use a different design if it meets the same water supply goals, and agree how they’ll check it each year.','You wanted a lasting funding rule that left room for places to do things differently.',{7:3,6:2,2:1}],
+   ['Ask residents who maintain the ponds to show how the system works, then have them write the repair plan with the engineers.','You gave the people who keep the ponds working a role in writing the plan.',{3:3,2:2,7:1}],
+   ['Repair one pond first and measure how much water it holds through the dry season before deciding on the others.','You wanted to see whether the repair worked through a full dry season before doing more.',{5:3,4:2,7:1}],
+   ['Ask the programme to publish why it insists on a standard design and give villages time to challenge that rule.','You asked the programme to explain its rule publicly and let villages contest it.',{1:3,0:2,4:1}]],'water'],
+ ['Community knowledge','What the satellite can’t tell you',
+  'A drought relief plan uses a satellite map to mark water sources. Pastoralist families say several of the marked ponds dry up before their herds arrive, and they point out other wells that aren’t on the map at all.',
   'How would you settle what goes on the map?',[
-   ['Ask residents and drivers to mark access times together and give them a way to update the map.','You gave people with local knowledge a role in maintaining the map.',{3:3,7:2,4:1}],
-   ['Record gate times over a full school week and compare the logs to the complaints.','You gathered observations before changing the record.',{4:3,1:2,5:1}],
-   ['Put in a temporary route for pickup hours and see whether late deliveries decrease.','You tested a quick change against a real outcome.',{5:3,0:2,4:1}],
-   ['Agree on a route with the school, residents and delivery company, with one contact to handle changes.','You worked out a joint arrangement with a designated owner.',{6:3,7:2,3:1}]]],
- ['Setback','The broken promise','A group promised to finish a shared project before a festival. A supplier dropped out. The organiser proposes quietly shortening the project to save the launch.',
-  'What do you do?',[
-   ['Stick to the launch if the group tells attendees exactly what slipped and commits to a new date.','You protected public accountability while keeping the deadline useful.',{1:3,0:2,7:1}],
-   ['Review which users would lose the omitted services and protect the hardest-to-replace ones.','You judged the cut by who would have to absorb it.',{2:3,3:2,4:1}],
-   ['Invite partners to trade staff or materials and agree on a smaller plan each can deliver.','You rebuilt commitments around what partners could actually do.',{6:3,7:2,5:1}],
-   ['Launch one working section, observe how people use it and redesign the rest from there.','You used a smaller release to learn what should come next.',{5:3,4:2,0:1}]]],
- ['Resource trade-off','The last reporting slot','A student council has one slot in its weekly bulletin. A large group wants publicity for an upcoming event. A much smaller group wants space to explain why its regular room was taken away.',
-  'How would you allocate the space?',[
-   ['Give it to the smaller group this week and make room-access decisions part of future bulletins.','You gave space to the group losing access and protected it long-term.',{2:3,7:2,1:1}],
-   ['Invite both groups to write one item with the booking team’s explanation and next decision date.','You got competing groups and the decision-maker into the same account.',{6:3,1:2,3:1}],
-   ['Give the slot to the smaller group and let its members choose what information they want public.','You let the affected group control its own account.',{3:3,2:2,0:1}],
-   ['Use the bulletin to publish room-allocation records so everyone can see how often this happens.','You opened the records so a single case could be evaluated in context.',{4:3,1:2,7:1}]]],
- ['Public communication','The big number','Your club says a new booking rule cut cancellations by half. The total is correct, but a rival points out that far fewer events took place this month.',
-  'How do you respond at the next meeting?',[
-   ['Lead with both figures and commit to publishing the same measure for the next three months.','You kept the underlying evidence visible over time.',{4:3,7:2,1:1}],
-   ['Correct the headline immediately and explain who still lost bookings.','You prioritised a prompt correction and the practical impact.',{1:3,0:2,2:1}],
-   ['Ask organisers what the figures miss and invite them to define one new measure.','You let the people using the service help define success.',{3:3,4:2,2:1}],
-   ['Work with the rival group on a joint update and have both groups sign off on the measure.','You turned disagreement into a shared commitment.',{6:3,7:2,1:1}]]],
- ['First move','The volunteer no-show','Three volunteers missed a Saturday shift. You can change one part of how shifts work, and your next session is in four days.',
-  'What do you change first?',[
-   ['Replace the two-hour shift with smaller slots for one week and compare attendance.','You tried a small scheduling change and checked its effect.',{5:3,0:2,4:1}],
-   ['Give people who keep getting assigned impossible hours a role in setting the next rota.','You gave people who carry the scheduling burden more control.',{3:3,2:2,6:1}],
-   ['Put confirmed shifts and empty slots on a shared board so everyone can see the gap.','You made the immediate staffing gap visible.',{1:3,0:2,6:1}],
-   ['Ask each partner group to cover one regular shift and arrange backup between them.','You built a more dependable commitment across groups.',{6:3,7:2,2:1}]]],
- ['Belief under pressure','A fair queue','A centre usually gives out laptops first-come, first-served. That is easy to explain, but some students can’t line up before their classes end.',
-  'What principle should guide a new rule?',[
-   ['Give a protected share to people who cannot arrive early and keep a simple public record.','You protected access for people with fewer options.',{2:3,7:2,1:1}],
-   ['Let people who borrow laptops set the eligibility criteria with the staff who lend them.','You made the people using the service part of setting the rule.',{3:3,6:2,2:1}],
-   ['Try appointments on different days and compare who gets a device.','You tested a change before deciding what fairness looks like in practice.',{5:3,4:2,2:1}],
-   ['Publish who the current rule leaves out and set a deadline for agreeing on a replacement.','You created public pressure to replace an unfair rule.',{1:3,0:2,4:1}]]],
- ['Evidence check','When a fix travels','A timetable change solved crowding at one station. Another station wants to copy it, but its passengers switch lines in different directions.',
-  'What would convince you to bring it over?',[
-   ['A small live trial with clear conditions for expanding, adjusting or stopping it.','You wanted a reversible test with explicit decisions attached.',{5:3,4:2,7:1}],
-   ['A record showing which passengers gain or lose connections and whether the waiting-time claims hold.','You asked for evidence about effects across different groups.',{4:3,2:2,1:1}],
-   ['A plan written with the people who make those transfers every day.','You trusted daily riders to help design the local version.',{3:3,2:2,5:1}],
-   ['A service agreement between the two line operators, with regular checks on connections.','You looked for durable coordination across operators.',{6:3,7:2,4:1}]]],
- ['Setback','The delayed payout','A sports league agreed to reimburse travel costs. A payment processor fails and offers everyone a later refund. Some teams can afford to wait and others cannot.',
-  'What do you do this week?',[
-   ['Release the reserve to teams that can’t play without it, and explain the criteria.','You prevented the people with the least flexibility from carrying the loss.',{2:3,0:2,1:1}],
-   ['Get the processor, coaches and organisers to agree on a phased payout with clear due dates.','You turned the delay into a deal with responsibilities and deadlines.',{6:3,7:2,1:1}],
-   ['Publish the timeline, the missed date and what every team can claim immediately.','You made the broken commitment visible while teams could act.',{1:3,0:2,7:1}],
-   ['Test direct payments with a small group, then widen the fix if it reaches teams reliably.','You trialled a way around the failure before extending it.',{5:3,4:2,0:1}]]],
- ['Resource trade-off','The extra inspection','You can fund one extra inspection each month in a group of food markets. A main market has the most visitors. Smaller markets have more complaints but less consistent reporting.',
-  'Where should the first extra inspection go?',[
-   ['To a smaller market selected with the vendors and customers who file complaints.','You gave overlooked participants a say in where scrutiny went.',{3:3,2:2,1:1}],
-   ['Rotate the first two visits and compare findings using the same checklist.','You used consistent evidence to decide where to return.',{4:3,5:2,7:1}],
-   ['To the market with the most urgent credible complaint, with the selection reason posted.','You responded quickly and put the reason on the record.',{0:3,1:2,4:1}],
-   ['Where organisers can agree to fix problems and report progress by the next visit.','You tied limited resources to a commitment and a follow-up.',{7:3,6:2,1:1}]]],
- ['Public communication','After the ribbon-cutting','A group announces a long-awaited community space. The room looks good on opening day, but nobody knows whether it will stay open when the current organisers leave.',
-  'You get one item on the public follow-up agenda. What is it?',[
-   ['A monthly opening-hours commitment with assigned cover and a review date.','You asked for a system that survives a change of organisers.',{7:3,6:2,1:1}],
-   ['An early usage check that tracks when people arrive and whether they can get in.','You asked for an early check on whether the project delivers in practice.',{4:3,5:2,7:1}],
-   ['A user panel that can set opening priorities and change them as needs shift.','You gave regular users ongoing influence over the space.',{3:3,2:2,7:1}],
-   ['A public log of missed opening hours and a named person to respond within a week.','You made it possible to see and challenge unmet commitments.',{1:3,0:2,7:1}]]]
+   ['Have families mark their seasonal routes and wells together, and give them a way to correct the map later.','You put the people who use the wells in charge of keeping their local information up to date.',{3:3,7:2,4:1}],
+   ['Send teams to check which wells and ponds actually hold water along the routes in the driest months.','You checked what was usable on the ground when the plan would matter most.',{4:3,1:2,5:1}],
+   ['Try the revised map with two groups on their next journey and use what they find to correct it before distributing it.','You wanted the new map tested on real journeys before relying on it widely.',{5:3,0:2,4:1}],
+   ['Get neighbouring communities and the water office to agree on how to share and update information about the wells.','You tried to make cooperation between neighbouring communities last beyond this drought.',{6:3,7:2,3:1}]],'mapping'],
+ ['Campaign strategy','The coal plant is staying open longer than promised',
+  'A regional government said it would retire a coal plant next year. It now wants to keep the plant open because replacement power is running late, and campaigners have a week before the new plan goes up for a vote.',
+  'If you’re part of the campaign, what do you do with that week?',[
+   ['Put the original promise and the new dates side by side, and ask officials to defend the delay at the vote.','You wanted the people changing the timetable to account for it in public.',{1:3,0:2,7:1}],
+   ['Work with plant workers and residents near the plant to decide which protections they want included before the vote.','You began with the people whose jobs or health would be directly affected by the decision.',{2:3,3:2,4:1}],
+   ['Bring the utility, unions and government together to agree on a closure timetable each can actually deliver.','You looked for a new timetable that the groups responsible for it would all stand behind.',{6:3,7:2,5:1}],
+   ['Ask the utility to test replacement power and storage during peak hours so the case for keeping the plant open can be checked.','You wanted to test whether the plant was still needed during the hours when power demand was highest.',{5:3,4:2,0:1}]],'energy'],
+ ['Climate and rights','Who gets heard after repeated flooding?',
+  'After several floods, a city says it will rebuild schools but hasn’t explained where children should study while work is underway. A group of students wants to raise the problem at the next council meeting, where the committee has time to hear only one presentation on the recovery plan.',
+  'How would you use that time?',[
+   ['Ask the committee to hear from students who have missed the most school and require it to respond to what they need.','You gave priority to children whose schooling had been disrupted the most.',{2:3,7:2,1:1}],
+   ['Put students, school staff and the recovery team on the same panel and ask them to agree on the next decision date.','You used the slot to bring the students and the people responsible for recovery into one discussion.',{6:3,1:2,3:1}],
+   ['Give the students the whole slot and let them decide what to share and what they want the council to change.','You let the students speak for themselves and set out their own demands.',{3:3,2:2,0:1}],
+   ['Use school attendance and closure records to show which children are still out of class and which areas need help first.','You used the records to make gaps in the recovery plan visible.',{4:3,1:2,7:1}]],'rights'],
+ ['Reading the evidence','Did the new bus routes really cut emissions?',
+  'A city says its new bus routes cut emissions because its diesel bill fell. Then you notice that some routes were cancelled at the same time, which means the city may simply be running fewer buses while passengers find other ways to travel.',
+  'How would you respond to the claim?',[
+   ['Publish the change in fuel use alongside the change in service, then check passenger trips for the next three months.','You wanted the city to keep reporting enough information to tell whether its claim held up.',{4:3,7:2,1:1}],
+   ['Correct the headline now and show which passengers lost service, even if the full emissions figure will take longer to calculate.','You wanted to correct a misleading claim while the public could still question the cuts.',{1:3,0:2,2:1}],
+   ['Ask people on the cancelled routes how they now get around and let them help decide which effects should be measured.','You asked the people affected to help decide what the city’s figures had missed.',{3:3,4:2,2:1}],
+   ['Get the transport and climate teams to agree on a joint measure that includes trips people take after their bus is cancelled.','You wanted the departments to agree how they would measure the effect of the same decision.',{6:3,7:2,1:1}]],'cities'],
+ ['Early warnings','Who actually received the flood warning?',
+  'A district sent a text alert before the last flood, but people in several villages say they never saw it. The next round of heavy rain is expected soon, and you’ve been asked to help fix the warning system before then.',
+  'What would you change first?',[
+   ['Test texts and local announcements in a few villages this week, then ask households which warning arrived in time.','You wanted to test which warning actually reached people before the next flood.',{5:3,0:2,4:1}],
+   ['Ask residents who missed the alert how they normally hear urgent news, and put local volunteers in charge of choosing how it goes out.','You let the people who missed the alert choose a way they could actually be reached.',{3:3,2:2,6:1}],
+   ['Publish the villages the alert failed to reach and ask officials to explain what they’ll fix before the next storm.','You wanted to make the gaps obvious while the district still had time to do something about them.',{1:3,0:2,6:1}],
+   ['Get the weather office, local radio and village councils to agree who sends each warning and who checks that it got through.','You set out how the different groups would work together every time a warning went out.',{6:3,7:2,2:1}]],'alerts'],
+ ['Energy and equity','Who can afford to use the rooftop solar grant?',
+  'A government offers households a rebate for putting up solar panels, but you have to own your home and pay the installer upfront. The scheme is popular with homeowners, while renters and families without savings help fund it through taxes but can’t use it.',
+  'What change would you argue for first?',[
+   ['Reserve part of the money for low-income households and offer the discount at the point of purchase.','You made the grant easier to use for people who couldn’t pay the whole cost upfront.',{2:3,7:2,1:1}],
+   ['Give renters and housing associations a role in writing rules for shared solar so tenants can benefit too.','You asked renters to help write the rules that would give them access to the scheme.',{3:3,6:2,2:1}],
+   ['Try two designs in similar neighbourhoods and compare who takes them up and how much electricity they generate.','You looked for evidence on which scheme reached more households and actually produced power.',{5:3,4:2,2:1}],
+   ['Publish who has benefited so far and ask the agency to give a date for changing the eligibility rules.','You wanted the agency to show who the grant left out and commit to a date for dealing with that.',{1:3,0:2,4:1}]],'energy'],
+ ['Adaptation research','Can another coast use the same flood defence?',
+  'A coastal town restored mangroves along part of its shoreline to help reduce flooding. A neighbouring town wants to copy it, even though its coastline is more exposed to waves and fishing boats launch from the area where the trees would go.',
+  'What would make you comfortable recommending the project?',[
+   ['Try a small restoration first and agree when you’ll check whether the trees survive and help before expanding it.','You wanted to see if the project worked on this coast before committing to a larger site.',{5:3,4:2,7:1}],
+   ['Compare waves and flood levels at both sites and assess what moving the boat launch would cost fishers.','You asked whether the evidence from the first site would hold up in the new one.',{4:3,2:2,1:1}],
+   ['Have fishers and coastal residents work with the researchers to choose a site that leaves enough space for boats.','You gave people who use the shore every day a say in where the project went.',{3:3,2:2,5:1}],
+   ['Get the two towns and the fisheries department to agree who will manage the new site and monitor it over time.','You made sure the project would have people responsible for it after the trees were planted.',{6:3,7:2,4:1}]],'cities'],
+ ['Climate finance','The aid was promised, but the money is late',
+  'A climate adaptation fund agreed to pay for flood repairs in several districts. The money is held up, and while wealthier districts can borrow to keep work going, smaller ones are about to lose their contractors just before the rainy season.',
+  'What would you do with the limited cash that is available now?',[
+   ['Send it first to districts that would otherwise have to stop work, and make the eligibility rules public.','You put the places that couldn’t borrow money first so they could keep repairs going.',{2:3,0:2,1:1}],
+   ['Get the fund and contractors to agree on part payments and specific dates that will let districts keep work going.','You worked out a payment schedule that the fund, districts and contractors could all use.',{6:3,7:2,1:1}],
+   ['Publish what was promised, what arrived and which districts can claim money this week.','You wanted everyone to see how far the payments had fallen behind and what districts could still access.',{1:3,0:2,7:1}],
+   ['Try sending money directly to a small group of districts, then expand that route if it is quicker and can be checked.','You tested a faster way of getting money to the districts before changing the whole process.',{5:3,4:2,0:1}]],'finance'],
+ ['Research priorities','Where should the researchers put the next heat sensor?',
+  'A heat research team has one spare sensor. A crowded shopping area has plenty of visitors but already has nearby readings, while outdoor workers at the edge of town report heat illness in an area the team barely measures.',
+  'How would you choose where to put it?',[
+   ['Ask the workers where they spend the hottest hours and let them help place the sensor.','You let the people exposed to the heat point researchers to where it was most important to measure.',{3:3,2:2,1:1}],
+   ['Move the sensor between the two areas on comparable days and compare readings before choosing a permanent site.','You wanted comparable readings before deciding which area needed long-term monitoring.',{4:3,5:2,7:1}],
+   ['Place it where workers have reported heat illness and tell the health team why you chose that site.','You acted on the reports of illness so the health team could respond quickly if the readings confirmed the concern.',{0:3,1:2,4:1}],
+   ['Put it where the health and labour departments agree they can act on the readings and commit to regular checks.','You tied the measurements to an agreement about who would use them.',{7:3,6:2,1:1}]],'cities'],
+ ['Putting policy to work','Who makes sure the climate plan happens?',
+  'The city says its new climate plan will make buses cleaner and protect schools from extreme heat. The plan has targets, but the next administration will be the one that has to fund most of the work.',
+  'If you could ask the city to add one thing to the plan, what would it be?',[
+   ['Give each department a budget, name who is responsible for the work and require a regular progress review.','You wanted people to be able to carry the plan out even after the leadership changed.',{7:3,6:2,1:1}],
+   ['Check how well the first changes at schools and on bus routes are working before the city expands them.','You asked the city to check whether its first changes made a difference in practice.',{4:3,5:2,7:1}],
+   ['Let people using the buses and schools sit on the group that decides what to do first and what to change later.','You gave the people who would use the improvements an ongoing role in shaping them.',{3:3,2:2,7:1}],
+   ['Set public dates for the first milestones and require the city to explain any delays when it misses one.','You made it possible for residents to check what had happened and ask about delays.',{1:3,0:2,7:1}]],'paris']
 ];
 
 const mean = values => values.reduce((sum,value) => sum + value,0) / values.length;
@@ -345,7 +379,7 @@ function topDecisions(deviations,limit) {
 const byId = id => document.getElementById(id);
 const screenIds = ['welcome','game','result'];
 const letters = 'ABCD';
-const storageKey = 'guardians-field-notes-v1';
+const storageKey = 'guardians-field-notes-climate-v2';
 const next = byId('next');
 let state;
 
@@ -429,13 +463,22 @@ function renderQuestion() {
   show('game','scenario-title');
 }
 
+function sourceLink([name,href],prefix = '') {
+  const link = document.createElement('a');
+  link.textContent = prefix + name;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
 function explain(index) {
   const li = document.createElement('li');
   const title = document.createElement('strong');
   title.textContent = questions[index][1];
   const explanation = document.createElement('span');
   explanation.textContent = questions[index][4][state.answers[index]][1];
-  li.append(title,explanation);
+  li.append(title,explanation,sourceLink(climateWork[questions[index][5]],'The work behind this scenario: '));
   return li;
 }
 
@@ -471,7 +514,7 @@ function renderResult() {
   byId('result-about').textContent = winner.about;
   const close = winner.value-runner.value < 3;
   byId('runner').hidden = !close;
-  byId('runner').textContent = 'Close second · ' + runner.name;
+  byId('runner').textContent = runner.name + ' came a close second.';
   const reasons = topDecisions(winner.deviations,3);
   const [first,second] = winner.contrast;
   byId('result-bridge').textContent = winner.bridge;
@@ -498,10 +541,10 @@ function renderResult() {
   });
   const [example] = topDecisions(duelSignals,1);
   const approach = duelWinner.id === 'figueres' ?
-    'Your choices leaned toward working out commitments and keeping different groups involved.' :
-    'Your choices leaned toward putting commitments on the record and making it harder to delay.';
+    'Like Figueres in the Paris talks, you tended to look for commitments that several groups could keep.' :
+    'Like Thunberg in her climate campaigning, you tended to make promises public so people could challenge delays.';
   byId('duel-detail').textContent = closeDuel ?
-    'The two styles came within two points of each other on your decisions.' :
+    'Your answers put them within two points of each other, so either could be a good match.' :
     approach + (example === undefined ? '' : ' In “' + questions[example][1] + '”, ' +
     questions[example][4][state.answers[example]][1].replace(/^You /,'you ').replace(/\.$/,'') + '.');
 
@@ -509,12 +552,12 @@ function renderResult() {
   byId('match-list').replaceChildren(...matches.map(person => bar(person.name,person.style,person.value,person.color)));
   byId('sources').replaceChildren(...people.map(({source:[name,href]}) => {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.textContent = name;
-    link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    item.append(link);
+    item.append(sourceLink([name,href]));
+    return item;
+  }));
+  byId('climate-work').replaceChildren(...Object.values(climateWork).map(reference => {
+    const item = document.createElement('li');
+    item.append(sourceLink(reference));
     return item;
   }));
   show('result','result-title');
