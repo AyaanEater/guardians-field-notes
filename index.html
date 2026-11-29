@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142d26">
+<meta name="description" content="Make 18 tough calls and discover whose climate leadership style your decisions most resemble.">
+<title>Field Notes | The Guardians of Our Planet</title>
+<style>
+:root{color-scheme:light;--paper:#f3f2e7;--card:#fffdf5;--dark:#142d26;--forest:#215840;--moss:#dce5c9;--lime:#d8eb89;--ink:#192e26;--muted:#4b6155;--line:#ccd4c0;--rust:#a64f35;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+a{color:var(--forest);text-underline-offset:.18em}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a64f35;outline-offset:4px}
+button:disabled{cursor:default}
+main:focus,h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.masthead,.frame{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+.masthead{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.8rem;font-weight:750;letter-spacing:-.015em}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--dark);color:var(--lime);font:700 1.3rem var(--serif)}
+.mast-label,.eyebrow{font-size:.875rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+.mast-label{color:var(--muted);text-align:right}
+.frame{padding:2rem 0 3rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--dark);color:var(--paper);border-radius:22px;min-height:540px;display:grid;align-items:center;padding:clamp(1.65rem,6vw,5rem)}
+.terrain{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero:after,.result-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#142d26 0%,#142d26 28%,#142d26ed 41%,#142d2600 82%);z-index:-1;pointer-events:none}
+.hero .eyebrow,.result-hero .eyebrow{color:var(--lime);margin:0 0 1.2rem}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.08;font-family:var(--serif);letter-spacing:-.04em}
+h1{font-size:clamp(3.4rem,8.5vw,7.5rem);margin-bottom:1.15rem;max-width:11ch}
+.hero .intro{font-size:clamp(1.02rem,2.3vw,1.21rem);max-width:32rem;color:#e2ebdb;margin-bottom:1.35rem}
+.hero .helper{margin:.9rem 0 0;color:#d1e0cc;font-size:.92rem}
+.primary,.secondary{border-radius:8px;padding:.69rem 1.1rem;min-height:46px;font-weight:750;display:inline-flex;justify-content:center;align-items:center}
+.primary{background:var(--dark);border:1px solid var(--dark);color:var(--card)}
+.primary:hover:not(:disabled){background:var(--forest)}
+.primary:disabled{color:#526457;background:#e0e5d6;border-color:#e0e5d6}
+.hero .primary{background:var(--lime);border-color:var(--lime);color:var(--dark);padding-inline:1.38rem}
+.hero .primary:hover{background:#eff6bb}
+.secondary{background:transparent;border:1px solid #718475;color:var(--dark)}
+.secondary:hover:not(:disabled){background:var(--moss)}
+.secondary:disabled{color:#657468;border-color:var(--line)}
+.game{max-width:840px;margin-inline:auto}
+.stage{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-bottom:.6rem;color:var(--muted);font-weight:700;font-size:.92rem}
+progress{display:block;width:100%;height:7px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:#dce1d2;color:var(--forest);margin-bottom:1.4rem}
+progress::-webkit-progress-bar{background:#dce1d2}
+progress::-webkit-progress-value{background:var(--forest)}
+progress::-moz-progress-bar{background:var(--forest)}
+.scenario{padding:1.45rem 1.7rem 1.25rem;background:var(--moss);border-radius:15px;border-left:5px solid var(--forest);margin-bottom:1.15rem}
+.scenario .eyebrow{color:var(--forest);margin-bottom:.45rem}
+.scenario h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.65rem}
+.scenario p:last-child{margin:0;max-width:70ch}
+fieldset{margin:0;padding:0;border:0;min-inline-size:0}
+legend{padding:0;font-weight:800;margin-bottom:.6rem;font-size:1.07rem}
+.options{display:grid;gap:.55rem}
+.option{display:grid;grid-template-columns:29px 1fr 17px;gap:.73rem;align-items:center;min-height:57px;padding:.67rem .85rem;background:var(--card);border:1px solid var(--line);border-radius:9px;cursor:pointer;position:relative}
+.option:hover{border-color:var(--forest)}
+.option:has(input:checked){border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest);background:#e8efdc}
+.option:has(input:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.choice-key{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:5px;font-weight:750;font-size:.82rem;color:var(--forest)}
+.option:has(input:checked) .choice-key{background:var(--forest);color:white;border-color:var(--forest)}
+.choice-indicator{width:14px;height:14px;border:1px solid #829184;border-radius:50%;justify-self:end}
+.option:has(input:checked) .choice-indicator{border:4px solid var(--forest);background:var(--card)}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.15rem}
+.keyhelp{color:var(--muted);font-size:.875rem;margin:0;text-align:center}
+.result-hero{isolation:isolate;position:relative;overflow:hidden;border-radius:20px;background:var(--dark);color:var(--card);padding:clamp(1.5rem,5vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem;align-items:center}
+.result-hero h1{font-size:clamp(2.75rem,7vw,5.5rem);max-width:15ch;margin-bottom:.7rem}
+.result-hero .summary{max-width:55ch;color:#e1ebdb;margin-bottom:0;font-size:1.07rem}
+.result-hero .style{color:var(--lime);font-weight:750;font-size:1.08rem;margin-bottom:.7rem}
+.result-hero .runner{margin:1rem 0 0;color:#e1ebdb}
+.seal{width:clamp(110px,18vw,198px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid var(--lime);outline:1px solid #d8eb8959;outline-offset:9px;color:var(--lime);font:400 clamp(2rem,7vw,5rem)/1 var(--serif);background:#142d26c0}
+.results-grid{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:clamp(1.16rem,3vw,1.6rem)}
+.panel h2{font-size:clamp(1.83rem,3.65vw,2.62rem);margin-bottom:.6rem}
+.panel p{color:var(--muted)}
+.panel .eyebrow{margin-bottom:.55rem;color:var(--forest)}
+.why-list{padding:0;margin:1rem 0 0;list-style:none}
+.why-list li{padding:.68rem 0;border-top:1px solid var(--line)}
+.why-list span{display:block;color:var(--muted)}
+.duel-names{display:flex;justify-content:space-between;gap:1rem;font-weight:750;font-size:.9rem}
+.duel-names span:last-child{text-align:right}
+.duel-axis{height:14px;position:relative;margin:.6rem 0 1rem;border-radius:20px;background:linear-gradient(90deg,#e3b39d,#e4e9d5 50%,#9fc19b);border:1px solid #9eaa96}
+.duel-axis:before{content:"";position:absolute;left:50%;top:-4px;height:20px;width:1px;background:#6b7d68}
+.duel-dot{position:absolute;top:50%;left:var(--tilt);transform:translate(-50%,-50%);width:22px;height:22px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--dark);background:var(--dark);border-radius:100%}
+.duel-call{font-weight:800;color:var(--ink)!important;margin-bottom:.45rem}
+.duel-detail{margin-bottom:0}
+.graph{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem}
+.score-list{list-style:none;margin:0;padding:0;display:grid;gap:.68rem}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:.22rem .8rem;align-items:end}
+.bar-row strong{font-size:.94rem}
+.bar-row small{display:block;font-size:.82rem;color:var(--muted);margin-top:.08rem}
+.bar-row output{font-weight:750;font-variant-numeric:tabular-nums}
+.track{position:relative;grid-column:1/-1;width:100%;height:8px;background:#e8ece0;border-radius:5px;overflow:hidden}
+.track>span{height:100%;display:block;border-radius:5px;background:var(--forest);width:var(--score)}
+.traits .track:after{content:"";height:100%;width:1px;background:#647466;position:absolute;left:50%;top:0;opacity:.62}
+.details{margin-top:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:10px}
+details summary{font-weight:750;cursor:pointer}
+.details p{margin:.75rem 0;color:var(--muted)}
+.details ul{margin:0 0 .5rem;padding-left:1.2rem}
+.end-actions{display:flex;justify-content:flex-end;margin-top:1.2rem}
+@media(max-width:680px){.masthead,.frame{width:calc(100% - 1.4rem)}.frame{padding:1rem 0 2rem}.masthead{gap:.55rem}.mast-label{display:none}.hero{min-height:min(590px,calc(100svh - 96px));border-radius:16px}.hero:after{background:linear-gradient(90deg,#142d26 3%,#142d26dc 58%,#142d2666)}.terrain{opacity:.72}.scenario{padding:1rem 1rem 1rem}.option{grid-template-columns:27px 1fr;gap:.55rem;line-height:1.42}.choice-indicator,.keyhelp{display:none}.results-grid,.graph{grid-template-columns:1fr}.result-hero{grid-template-columns:1fr}.seal{display:none}.end-actions .secondary{width:100%}}
+@media(prefers-reduced-motion:no-preference){.screen-enter{animation:appear .19s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="brand"><span aria-hidden="true" class="brand-mark">G</span><span>The Guardians of Our Planet</span></div><span class="mast-label">Exhibition game</span></header>
+<main class="frame" id="app">
+  <section class="hero" id="welcome" aria-labelledby="welcome-title">
+    <canvas class="terrain" aria-hidden="true"></canvas>
+    <div>
+      <p class="eyebrow">Field Notes</p>
+      <h1 id="welcome-title">When it’s your call.</h1>
+      <p class="intro">A room gets taken away. A promise falls through. One fix will help some people more than others. What would you do?</p>
+      <button class="primary" id="start" type="button">Start the game</button>
+      <p class="helper">18 decisions · About 5 minutes</p>
+    </div>
+  </section>
+  <section class="game" id="game" hidden aria-labelledby="scenario-title">
+    <div class="stage"><span id="stage-count"></span><span id="stage-answered"></span></div>
+    <progress id="progress" max="18" value="0" aria-label="Decisions answered"></progress>
+    <article class="scenario"><p class="eyebrow" id="kind"></p><h2 id="scenario-title" tabindex="-1"></h2><p id="scenario-text"></p></article>
+    <form id="question-form">
+      <fieldset><legend id="prompt"></legend><div class="options" id="options"></div></fieldset>
+      <div class="actions"><button type="button" class="secondary" id="back">Back</button><p class="keyhelp">Keys 1–4 select an answer</p><button type="submit" class="primary" id="next" disabled>Continue</button></div>
+    </form>
+  </section>
+  <section id="result" hidden aria-labelledby="result-title">
+    <div class="result-hero">
+      <canvas class="terrain" aria-hidden="true"></canvas>
+      <div><p class="eyebrow">Your closest match</p><h1 id="result-title" tabindex="-1"></h1><p class="style" id="result-style"></p><p class="summary" id="result-about"></p><p class="runner" id="runner" hidden></p></div>
+      <div class="seal" id="result-initial" aria-hidden="true"></div>
+    </div>
+    <div class="results-grid">
+      <section class="panel"><h2>Why you matched</h2><p id="result-bridge"></p><ul id="why-list" class="why-list"></ul></section>
+      <section class="panel"><h2>Greta or Christiana?</h2><p id="duel-call" class="duel-call"></p><div class="duel-names"><span>Greta Thunberg</span><span>Christiana Figueres</span></div><div id="duel-axis" class="duel-axis" aria-hidden="true"><span class="duel-dot"></span></div><p class="duel-detail" id="duel-detail"></p></section>
+      <section class="panel graph">
+        <div class="traits"><h2>Your decision map</h2><p>The midpoint marks a neutral score. A longer bar means you picked that priority more often when it competed with others.</p><ul id="trait-list" class="score-list"></ul></div>
+        <div><h2>All six matches</h2><p>Higher scores mean closer alignment with the approach shown here.</p><ul id="match-list" class="score-list"></ul></div>
+      </section>
+    </div>
+    <details class="details"><summary>How scoring works and where the profiles come from</summary><p>Each answer changes several scores relative to the other choices in that question. Your pattern across all 18 decisions is compared with six profiles based on documented public work. Scores are independent and can be close. They describe your choices in this game.</p><ul id="sources"></ul></details>
+    <div class="end-actions"><button type="button" class="secondary" id="restart">Play again</button></div>
+  </section>
+</main>
+<script>
+const dimensions = [
+  ['Urgency','Acting before a window closes'],
+  ['Accountability','Making decisions and promises visible'],
+  ['Fairness','Protecting people who bear the costs'],
+  ['Shared authority','Giving people affected a say in decisions'],
+  ['Evidence','Checking what can be measured or verified'],
+  ['Experimentation','Trying, measuring and revising'],
+  ['Coalition building','Finding terms different groups can support'],
+  ['Follow-through','Designing rules and systems that endure']
+];
+
+const people = [
+ {id:'greta',name:'Greta Thunberg',style:'Public pressure',initial:'GT',color:'#b8643d',signature:[9,9,7,5,6,1,1,3],contrast:[1,0],
+  about:'Thunberg turned a school strike into a wider platform for young people and used public scrutiny to press leaders on promises and delay.',
+  bridge:'You used visibility and deadlines to make delay harder to defend.',
+  source:['Yale · The Greta Thunberg Effect','https://climatecommunication.yale.edu/publications/the-greta-thunberg-effect/']},
+ {id:'medha',name:'Medha Patkar',style:'Rights and resistance',initial:'MP',color:'#a34e3d',signature:[6,7,10,8,4,1,3,6],contrast:[2,3],
+  about:'With the Narmada Bachao Andolan, Patkar organised with communities affected by dam projects and pressed for their rights and rehabilitation.',
+  bridge:'You treated the costs borne by vulnerable groups as a condition of going ahead.',
+  source:['Right Livelihood · Narmada Bachao Andolan','https://rightlivelihood.org/the-change-makers/find-a-laureate/medha-patkar-and-baba-amte-narmada-bachao-andolan/']},
+ {id:'sunita',name:'Sunita Narain',style:'Evidence into policy',initial:'SN',color:'#596f83',signature:[3,7,8,4,10,4,5,9],contrast:[4,7],
+  about:'Narain has used research and advocacy at the Centre for Science and Environment to inform policy on pollution, water and other environmental issues.',
+  bridge:'You used evidence, review and clear rules to decide what should change.',
+  source:['World Bank · Sunita Narain','https://live.worldbank.org/en/experts/s/sunita-narain']},
+ {id:'boyan',name:'Boyan Slat',style:'Engineering and iteration',initial:'BS',color:'#387078',signature:[5,2,2,2,9,10,4,7],contrast:[5,4],
+  about:'Slat founded The Ocean Cleanup, which develops and tests technology to intercept plastic in rivers and remove it from oceans.',
+  bridge:'You made room for small tests, measured their results and held off on scaling until the approach worked.',
+  source:['The Ocean Cleanup · About','https://theoceancleanup.com/about/']},
+ {id:'hindou',name:'Hindou Oumarou Ibrahim',style:'Community-led knowledge',initial:'HI',color:'#777341',signature:[3,3,8,10,7,5,7,6],contrast:[3,2],
+  about:'Ibrahim has brought Indigenous knowledge into environmental decision-making, including through participatory mapping with local communities in Chad.',
+  bridge:'You handed meaningful decisions to the people with lived experience and made room for what they know.',
+  source:['United Nations · Hindou Oumarou Ibrahim','https://unpartnerships.un.org/hindou-ibrahim']},
+ {id:'figueres',name:'Christiana Figueres',style:'Diplomacy and coalition building',initial:'CF',color:'#377353',signature:[3,4,5,5,5,3,10,10],contrast:[6,7],
+  about:'As UN climate chief, Figueres helped build the coalition behind the Paris Agreement and a continuing process for governments to update their commitments.',
+  bridge:'You looked for a deal that different groups could live with and a way to keep them committed.',
+  source:['Harvard Law School · Collective leadership and Paris','https://www.pon.harvard.edu/daily/leadership-skills-daily/collective-leadership-and-the-paris-climate-change-agreement/']}
+];
+
+// Every choice moves several dimensions. Each question subtracts its own
+// average signal so choosing among four plausible options shows a trade-off.
+const questions = [
+ ['First move','The key to the hall','A neighbourhood hall has one evening left each week. A popular dance class and a small homework club both need it. A booking is due tomorrow.',
+  'What do you do before the booking closes?',[
+   ['Give each group one trial evening and compare who could actually attend.','You tried both arrangements before committing.',{4:2,5:3,2:1}],
+   ['Offer alternating weeks if both groups can agree on a date to revisit it.','You offered a deal with a built-in review.',{6:3,7:2,5:1}],
+   ['Ask the families with the fewest alternatives which nights would work, then give them first claim.','You prioritised the people with the fewest alternatives.',{2:3,3:2,0:1}],
+   ['Have the committee publish its choice and reasons before the slot is locked in.','You made the decision visible before it became final.',{1:3,0:2,4:1}]]],
+ ['Belief under pressure','The generous average','A new canteen rule would lower the average lunch price. A small group with dietary restrictions would pay more because their meals cost extra to make.',
+  'What would make the rule acceptable to you?',[
+   ['A price cap for those meals, even if everyone else saves a little less.','You protected people carrying a disproportionate cost.',{2:3,7:2,1:1}],
+   ['A short pilot with a check on what each group pays before any permanent change.','You asked to see who actually benefits in a trial.',{4:3,5:2,2:1}],
+   ['A priced proposal that the affected students help write and the canteen can afford.','You gave affected students a role in designing a workable plan.',{3:3,6:2,2:1}],
+   ['A published rule that triggers a fresh decision if any group’s prices rise.','You backed an enforceable trigger and open reporting.',{1:3,7:2,0:1}]]],
+ ['Evidence check','The official clock','A repair service says the average wait is down. Customers say the clock only starts after a technician accepts the job, leaving out several days.',
+  'You can request one change this week. Which one?',[
+   ['Log the waiting time from the first call as well as from technician acceptance.','You fixed the measurement that hid part of the wait.',{4:3,1:2,7:1}],
+   ['Let customers who waited the longest help define when a case should count as open.','You invited affected people to define the measure.',{3:3,2:2,4:1}],
+   ['Run the old and new intake systems side by side for a week and compare full waits.','You compared two versions in a live test.',{5:3,4:2,0:1}],
+   ['Get the desk and repair team to agree on one clock and report it at every meeting.','You secured a shared rule that teams could keep using.',{6:3,7:2,4:1}]]],
+ ['Setback','One missing signature','A library can extend its hours if five partner groups sign a joint staffing plan. A sixth group wants a role, but it can’t commit to every month.',
+  'How do you handle the gap?',[
+   ['Open the extra hours on a trial rota and let the sixth group opt into selected dates.','You kept the project moving with a reversible test.',{5:3,0:2,6:1}],
+   ['Leave the group a seat in the review and agree on a smaller monthly obligation it can keep.','You built participation around a workable commitment.',{6:3,7:2,3:1}],
+   ['Ask members who rely on the sixth group what would prevent them from losing access.','You worked from the access needs of the people at risk.',{2:3,3:2,4:1}],
+   ['Publish which dates each group has covered and invite people to fill the gaps by Friday.','You made the remaining gaps visible and time-bound.',{1:3,0:2,6:1}]]],
+ ['Resource trade-off','Two weeks of repairs','You have enough money to make temporary repairs at several busy bus stops or fully rebuild one stop. The worst one serves fewer passengers, including those with mobility needs.',
+  'What do you pay for first?',[
+   ['Rebuild the stop that people currently struggle to use, then publish the next stops due.','You gave priority to accessibility and made the queue visible.',{2:3,1:2,7:1}],
+   ['Fit the quick fixes at two different stops and track which parts last.','You funded a test before expanding the repair.',{5:3,4:2,0:1}],
+   ['Ask riders at the hardest stops to rank the barriers, then let that ranking guide spending.','You gave regular users control over what counts as urgent.',{3:3,4:2,2:1}],
+   ['Make a joint plan with the bus operator and road crew so each can fund part of a permanent fix.','You assembled a funding agreement that could last.',{6:3,7:2,2:1}]]],
+ ['Public communication','The unfinished report','Your team promised to report on a failed fundraiser. The cause matters, but sharing early findings might embarrass volunteers and future partners.',
+  'What do you put in the first update?',[
+   ['A brief timeline of what was promised, what fell short and a date for a full response.','You disclosed the shortfall promptly and set a deadline.',{1:3,0:2,7:1}],
+   ['The records you’ve checked, the gaps and the steps you’re taking to verify them.','You separated verified findings from open questions.',{4:3,1:2,7:1}],
+   ['A summary approved by volunteers and donors that includes what each group will do next.','You used the update to secure shared next steps.',{6:3,7:2,3:1}],
+   ['The experiences of people who lost support and a chance for them to correct the account.','You gave people who lost out a say in how the story was told.',{2:3,3:2,1:1}]]],
+ ['First move','The staircase shortcut','A building manager wants to close an old entrance to stop parcels disappearing. The alternative entrance has steps. You get ten minutes with the manager.',
+  'What do you ask for?',[
+   ['A review of when and where parcels disappear before any access changes.','You checked whether the proposed fix matched the problem.',{4:3,7:2,2:1}],
+   ['A temporary staffed entrance and a two-week check of access and missing parcels.','You tested a reversible response under real conditions.',{5:3,0:2,4:1}],
+   ['A rule that keeps both entrances open until people who need step-free access agree on an equivalent route.','You made access a condition and gave affected people a say.',{2:3,3:2,7:1}],
+   ['A decision posted today with the reason, start date and a way to raise access concerns.','You made a time-sensitive decision open to challenge.',{1:3,0:2,2:1}]]],
+ ['Belief under pressure','The exception that works','A tutoring scheme is meeting most of its targets. One branch breaks a scheduling rule to serve pupils who work after school, and its results are strong.',
+  'What should happen to the exception?',[
+   ['Let the branch keep it and invite other branches to adopt it if they meet the same conditions.','You looked for a rule that could accommodate different needs.',{7:3,6:2,2:1}],
+   ['Ask the pupils and tutors there to write the conditions under which the exception can work.','You put the branch’s lived experience into the rulemaking.',{3:3,2:2,7:1}],
+   ['Trial it at two other branches and check attendance and dropout rates.','You checked whether an unusually good result could be repeated.',{5:3,4:2,7:1}],
+   ['Publish the exception and ask the scheme to justify retaining the old rule.','You put the burden of explaining the rule on its owners.',{1:3,0:2,4:1}]]],
+ ['Evidence check','One map, two versions','A delivery team’s map routes drivers through an alley that looks open. Residents say the gate is locked during school pickup, but drivers have conflicting reports.',
+  'How would you settle what goes on the map?',[
+   ['Ask residents and drivers to mark access times together and give them a way to update the map.','You gave people with local knowledge a role in maintaining the map.',{3:3,7:2,4:1}],
+   ['Record gate times over a full school week and compare the logs to the complaints.','You gathered observations before changing the record.',{4:3,1:2,5:1}],
+   ['Put in a temporary route for pickup hours and see whether late deliveries decrease.','You tested a quick change against a real outcome.',{5:3,0:2,4:1}],
+   ['Agree on a route with the school, residents and delivery company, with one contact to handle changes.','You worked out a joint arrangement with a designated owner.',{6:3,7:2,3:1}]]],
+ ['Setback','The broken promise','A group promised to finish a shared project before a festival. A supplier dropped out. The organiser proposes quietly shortening the project to save the launch.',
+  'What do you do?',[
+   ['Stick to the launch if the group tells attendees exactly what slipped and commits to a new date.','You protected public accountability while keeping the deadline useful.',{1:3,0:2,7:1}],
+   ['Review which users would lose the omitted services and protect the hardest-to-replace ones.','You judged the cut by who would have to absorb it.',{2:3,3:2,4:1}],
+   ['Invite partners to trade staff or materials and agree on a smaller plan each can deliver.','You rebuilt commitments around what partners could actually do.',{6:3,7:2,5:1}],
+   ['Launch one working section, observe how people use it and redesign the rest from there.','You used a smaller release to learn what should come next.',{5:3,4:2,0:1}]]],
+ ['Resource trade-off','The last reporting slot','A student council has one slot in its weekly bulletin. A large group wants publicity for an upcoming event. A much smaller group wants space to explain why its regular room was taken away.',
+  'How would you allocate the space?',[
+   ['Give it to the smaller group this week and make room-access decisions part of future bulletins.','You gave space to the group losing access and protected it long-term.',{2:3,7:2,1:1}],
+   ['Invite both groups to write one item with the booking team’s explanation and next decision date.','You got competing groups and the decision-maker into the same account.',{6:3,1:2,3:1}],
+   ['Give the slot to the smaller group and let its members choose what information they want public.','You let the affected group control its own account.',{3:3,2:2,0:1}],
+   ['Use the bulletin to publish room-allocation records so everyone can see how often this happens.','You opened the records so a single case could be evaluated in context.',{4:3,1:2,7:1}]]],
+ ['Public communication','The big number','Your club says a new booking rule cut cancellations by half. The total is correct, but a rival points out that far fewer events took place this month.',
+  'How do you respond at the next meeting?',[
+   ['Lead with both figures and commit to publishing the same measure for the next three months.','You kept the underlying evidence visible over time.',{4:3,7:2,1:1}],
+   ['Correct the headline immediately and explain who still lost bookings.','You prioritised a prompt correction and the practical impact.',{1:3,0:2,2:1}],
+   ['Ask organisers what the figures miss and invite them to define one new measure.','You let the people using the service help define success.',{3:3,4:2,2:1}],
+   ['Work with the rival group on a joint update and have both groups sign off on the measure.','You turned disagreement into a shared commitment.',{6:3,7:2,1:1}]]],
+ ['First move','The volunteer no-show','Three volunteers missed a Saturday shift. You can change one part of how shifts work, and your next session is in four days.',
+  'What do you change first?',[
+   ['Replace the two-hour shift with smaller slots for one week and compare attendance.','You tried a small scheduling change and checked its effect.',{5:3,0:2,4:1}],
+   ['Give people who keep getting assigned impossible hours a role in setting the next rota.','You gave people who carry the scheduling burden more control.',{3:3,2:2,6:1}],
+   ['Put confirmed shifts and empty slots on a shared board so everyone can see the gap.','You made the immediate staffing gap visible.',{1:3,0:2,6:1}],
+   ['Ask each partner group to cover one regular shift and arrange backup between them.','You built a more dependable commitment across groups.',{6:3,7:2,2:1}]]],
+ ['Belief under pressure','A fair queue','A centre usually gives out laptops first-come, first-served. That is easy to explain, but some students can’t line up before their classes end.',
+  'What principle should guide a new rule?',[
+   ['Give a protected share to people who cannot arrive early and keep a simple public record.','You protected access for people with fewer options.',{2:3,7:2,1:1}],
+   ['Let people who borrow laptops set the eligibility criteria with the staff who lend them.','You made the people using the service part of setting the rule.',{3:3,6:2,2:1}],
+   ['Try appointments on different days and compare who gets a device.','You tested a change before deciding what fairness looks like in practice.',{5:3,4:2,2:1}],
+   ['Publish who the current rule leaves out and set a deadline for agreeing on a replacement.','You created public pressure to replace an unfair rule.',{1:3,0:2,4:1}]]],
+ ['Evidence check','When a fix travels','A timetable change solved crowding at one station. Another station wants to copy it, but its passengers switch lines in different directions.',
+  'What would convince you to bring it over?',[
+   ['A small live trial with clear conditions for expanding, adjusting or stopping it.','You wanted a reversible test with explicit decisions attached.',{5:3,4:2,7:1}],
+   ['A record showing which passengers gain or lose connections and whether the waiting-time claims hold.','You asked for evidence about effects across different groups.',{4:3,2:2,1:1}],
+   ['A plan written with the people who make those transfers every day.','You trusted daily riders to help design the local version.',{3:3,2:2,5:1}],
+   ['A service agreement between the two line operators, with regular checks on connections.','You looked for durable coordination across operators.',{6:3,7:2,4:1}]]],
+ ['Setback','The delayed payout','A sports league agreed to reimburse travel costs. A payment processor fails and offers everyone a later refund. Some teams can afford to wait and others cannot.',
+  'What do you do this week?',[
+   ['Release the reserve to teams that can’t play without it, and explain the criteria.','You prevented the people with the least flexibility from carrying the loss.',{2:3,0:2,1:1}],
+   ['Get the processor, coaches and organisers to agree on a phased payout with clear due dates.','You turned the delay into a deal with responsibilities and deadlines.',{6:3,7:2,1:1}],
+   ['Publish the timeline, the missed date and what every team can claim immediately.','You made the broken commitment visible while teams could act.',{1:3,0:2,7:1}],
+   ['Test direct payments with a small group, then widen the fix if it reaches teams reliably.','You trialled a way around the failure before extending it.',{5:3,4:2,0:1}]]],
+ ['Resource trade-off','The extra inspection','You can fund one extra inspection each month in a group of food markets. A main market has the most visitors. Smaller markets have more complaints but less consistent reporting.',
+  'Where should the first extra inspection go?',[
+   ['To a smaller market selected with the vendors and customers who file complaints.','You gave overlooked participants a say in where scrutiny went.',{3:3,2:2,1:1}],
+   ['Rotate the first two visits and compare findings using the same checklist.','You used consistent evidence to decide where to return.',{4:3,5:2,7:1}],
+   ['To the market with the most urgent credible complaint, with the selection reason posted.','You responded quickly and put the reason on the record.',{0:3,1:2,4:1}],
+   ['Where organisers can agree to fix problems and report progress by the next visit.','You tied limited resources to a commitment and a follow-up.',{7:3,6:2,1:1}]]],
+ ['Public communication','After the ribbon-cutting','A group announces a long-awaited community space. The room looks good on opening day, but nobody knows whether it will stay open when the current organisers leave.',
+  'You get one item on the public follow-up agenda. What is it?',[
+   ['A monthly opening-hours commitment with assigned cover and a review date.','You asked for a system that survives a change of organisers.',{7:3,6:2,1:1}],
+   ['An early usage check that tracks when people arrive and whether they can get in.','You asked for an early check on whether the project delivers in practice.',{4:3,5:2,7:1}],
+   ['A user panel that can set opening priorities and change them as needs shift.','You gave regular users ongoing influence over the space.',{3:3,2:2,7:1}],
+   ['A public log of missed opening hours and a named person to respond within a week.','You made it possible to see and challenge unmet commitments.',{1:3,0:2,7:1}]]]
+];
+
+const mean = values => values.reduce((sum,value) => sum + value,0) / values.length;
+const sum = values => values.reduce((total,value) => total + value,0);
+const midpoint = 50;
+
+function score(metric, answers) {
+  const choices = questions.map(question => question[4].map(option => metric(option[2])));
+  const deviations = choices.map((row,index) => row[answers[index]] - mean(row));
+  const value = sum(deviations);
+  const bounds = choices.map(row => value >= 0 ? Math.max(...row) - mean(row) : mean(row) - Math.min(...row));
+  const capacity = sum(bounds);
+  const scale = capacity ? midpoint/capacity : 0;
+  return {value:Math.max(0,Math.min(100,midpoint + value*scale)),deviations,scale};
+}
+
+function evaluate(answers) {
+  if (answers.length !== questions.length || questions.some((question,i) => !question[4][answers[i]])) {
+    throw new Error('All choices are needed to score the quiz.');
+  }
+  const traits = dimensions.map((_,index) => score(weights => weights[index] || 0,answers).value);
+  const matches = people.map(person => {
+    const center = mean(person.signature);
+    const metric = weights => sum(person.signature.map((value,index) => (value-center)*(weights[index] || 0)));
+    return {...person,...score(metric,answers)};
+  }).sort((a,b) => b.value-a.value);
+  return {traits,matches};
+}
+
+function shuffle(values) {
+  const copy = [...values];
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function topDecisions(deviations,limit) {
+  return deviations.map((weight,index) => ({weight,index}))
+    .filter(item => item.weight > 0)
+    .sort((a,b) => b.weight-a.weight)
+    .slice(0,limit)
+    .map(({index}) => index);
+}
+
+const byId = id => document.getElementById(id);
+const screenIds = ['welcome','game','result'];
+const letters = 'ABCD';
+const storageKey = 'guardians-field-notes-v1';
+const next = byId('next');
+let state;
+
+function restore() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    if (saved && ['game','result'].includes(saved.screen)
+      && Number.isInteger(saved.current) && saved.current >= 0 && saved.current < questions.length
+      && saved.answers?.length === questions.length && saved.order?.length === questions.length
+      && questions.every((question,i) =>
+        (saved.answers[i] === null || Number.isInteger(saved.answers[i]) && question[4][saved.answers[i]])
+        && Array.isArray(saved.order[i]) && String([...saved.order[i]].sort()) === '0,1,2,3')
+      && (saved.screen !== 'result' || saved.answers.every(value => value !== null))) return saved;
+  } catch { /* Session storage is optional. */ }
+  return null;
+}
+
+function save() {
+  try { sessionStorage.setItem(storageKey,JSON.stringify(state)); } catch { /* Continue in memory. */ }
+}
+
+function show(id,focusId) {
+  for (const other of screenIds) {
+    byId(other).hidden = other !== id;
+    byId(other).classList.remove('screen-enter');
+  }
+  const panel = byId(id);
+  panel.classList.add('screen-enter');
+  window.scrollTo(0,0);
+  if (focusId) byId(focusId).focus({preventScroll:true});
+  drawTerrain(panel.querySelector('canvas'));
+}
+
+function begin() {
+  state = {
+    screen:'game', current:0, answers:questions.map(() => null),
+    order:questions.map(question => shuffle(question[4].map((_,i) => i)))
+  };
+  save();
+  renderQuestion();
+}
+
+function renderProgress() {
+  const total = state.answers.filter(value => value !== null).length;
+  byId('stage-answered').textContent = total + ' answered';
+  byId('progress').value = total;
+}
+
+function renderQuestion() {
+  const index = state.current;
+  const [type,title,scenario,prompt,options] = questions[index];
+  byId('stage-count').textContent = 'Decision ' + (index+1) + ' of ' + questions.length;
+  byId('kind').textContent = type;
+  byId('scenario-title').textContent = title;
+  byId('scenario-text').textContent = scenario;
+  byId('prompt').textContent = prompt;
+  byId('back').disabled = index === 0;
+  next.textContent = index === questions.length-1 ? 'Reveal my results' : 'Continue';
+  next.disabled = state.answers[index] === null;
+  byId('options').replaceChildren(...state.order[index].map((optionIndex,position) => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'choice';
+    radio.value = optionIndex;
+    radio.checked = state.answers[index] === optionIndex;
+    const letter = document.createElement('span');
+    letter.className = 'choice-key';
+    letter.setAttribute('aria-hidden','true');
+    letter.textContent = letters[position];
+    const caption = document.createElement('span');
+    caption.textContent = options[optionIndex][0];
+    const indicator = document.createElement('span');
+    indicator.className = 'choice-indicator';
+    indicator.setAttribute('aria-hidden','true');
+    label.append(radio,letter,caption,indicator);
+    return label;
+  }));
+  renderProgress();
+  show('game','scenario-title');
+}
+
+function explain(index) {
+  const li = document.createElement('li');
+  const title = document.createElement('strong');
+  title.textContent = questions[index][1];
+  const explanation = document.createElement('span');
+  explanation.textContent = questions[index][4][state.answers[index]][1];
+  li.append(title,explanation);
+  return li;
+}
+
+function bar(name,description,value,color) {
+  const li = document.createElement('li');
+  li.className = 'bar-row';
+  const label = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = name;
+  const detail = document.createElement('small');
+  detail.textContent = description;
+  label.append(title,detail);
+  const result = document.createElement('output');
+  result.textContent = Math.round(value);
+  result.setAttribute('aria-label',name + ': ' + Math.round(value) + ' out of 100');
+  const track = document.createElement('div');
+  track.className = 'track';
+  track.setAttribute('aria-hidden','true');
+  const fill = document.createElement('span');
+  fill.style.setProperty('--score',value.toFixed(2) + '%');
+  if (color) fill.style.backgroundColor = color;
+  track.append(fill);
+  li.append(label,result,track);
+  return li;
+}
+
+function renderResult() {
+  const {traits,matches} = evaluate(state.answers);
+  const [winner,runner] = matches;
+  byId('result-title').textContent = winner.name;
+  byId('result-initial').textContent = winner.initial;
+  byId('result-style').textContent = winner.style;
+  byId('result-about').textContent = winner.about;
+  const close = winner.value-runner.value < 3;
+  byId('runner').hidden = !close;
+  byId('runner').textContent = 'Close second · ' + runner.name;
+  const reasons = topDecisions(winner.deviations,3);
+  const [first,second] = winner.contrast;
+  byId('result-bridge').textContent = winner.bridge;
+  if (reasons.length === 0) {
+    byId('result-bridge').textContent = 'Your choices gave weight to several approaches, and this profile came closest overall.';
+  } else if (traits[first] < 48 && traits[second] < 48) {
+    byId('result-bridge').textContent = 'These decisions contributed most to your match with ' + winner.name + '.';
+  }
+  byId('why-list').replaceChildren(...reasons.map(explain));
+
+  const greta = matches.find(person => person.id === 'greta');
+  const figueres = matches.find(person => person.id === 'figueres');
+  const difference = figueres.value-greta.value;
+  const closeDuel = Math.abs(difference) < 2;
+  const duelWinner = difference >= 0 ? figueres : greta;
+  const tilt = 50 + difference*0.46;
+  const axis = byId('duel-axis');
+  axis.style.setProperty('--tilt',tilt.toFixed(2) + '%');
+  byId('duel-call').textContent = closeDuel ? 'Too close to call' : 'Closer to ' + duelWinner.name;
+  byId('duel-call').setAttribute('aria-label',byId('duel-call').textContent + '. Greta ' + Math.round(greta.value) + ' out of 100. Christiana ' + Math.round(figueres.value) + ' out of 100.');
+  const duelSignals = figueres.deviations.map((value,index) => {
+    const margin = value*figueres.scale-greta.deviations[index]*greta.scale;
+    return difference >= 0 ? margin : -margin;
+  });
+  const [example] = topDecisions(duelSignals,1);
+  const approach = duelWinner.id === 'figueres' ?
+    'Your choices leaned toward working out commitments and keeping different groups involved.' :
+    'Your choices leaned toward putting commitments on the record and making it harder to delay.';
+  byId('duel-detail').textContent = closeDuel ?
+    'The two styles came within two points of each other on your decisions.' :
+    approach + (example === undefined ? '' : ' In “' + questions[example][1] + '”, ' +
+    questions[example][4][state.answers[example]][1].replace(/^You /,'you ').replace(/\.$/,'') + '.');
+
+  byId('trait-list').replaceChildren(...dimensions.map(([name,caption],i) => bar(name,caption,traits[i])));
+  byId('match-list').replaceChildren(...matches.map(person => bar(person.name,person.style,person.value,person.color)));
+  byId('sources').replaceChildren(...people.map(({source:[name,href]}) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.textContent = name;
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    item.append(link);
+    return item;
+  }));
+  show('result','result-title');
+}
+
+function drawTerrain(canvas) {
+  if (!canvas || !canvas.clientWidth) return;
+  const bounds = canvas.getBoundingClientRect();
+  const width = Math.round(bounds.width);
+  const height = Math.round(bounds.height);
+  const scale = Math.min(2,window.devicePixelRatio || 1);
+  canvas.width = width*scale;
+  canvas.height = height*scale;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.scale(scale,scale);
+  const light = ctx.createRadialGradient(width*.81,height*.43,5,width*.81,height*.43,width*.66);
+  light.addColorStop(0,'#466c53');
+  light.addColorStop(.4,'#274638');
+  light.addColorStop(1,'#142d26');
+  ctx.fillStyle = light;
+  ctx.fillRect(0,0,width,height);
+
+  // Contour rings evoke the poster series and stay behind the game controls.
+  const cx = width*.83, cy = height*.50;
+  for (let ring=0;ring<30;ring++) {
+    const radius = 23+ring*Math.min(width*.026,21);
+    ctx.beginPath();
+    for (let i=0;i<=180;i++) {
+      const angle = i/180*Math.PI*2;
+      const bend = 1+.17*Math.sin(angle*3+ring*.027)+.12*Math.cos(angle*2-.7)+.065*Math.cos(angle*6+ring*.04);
+      const x = cx + Math.cos(angle)*radius*bend;
+      const y = cy + Math.sin(angle)*radius*bend*.83;
+      if (i===0) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = ring%5===0 ? '#c8dd83a6' : '#accb9551';
+    ctx.lineWidth = ring%5===0 ? 1.1 : .7;
+    ctx.stroke();
+  }
+}
+
+byId('start').addEventListener('click',begin);
+byId('restart').addEventListener('click',begin);
+byId('back').addEventListener('click',() => {
+  if (state.current > 0) {
+    state.current--;
+    save();
+    renderQuestion();
+  }
+});
+byId('options').addEventListener('change',event => {
+  if (event.target.name !== 'choice') return;
+  state.answers[state.current] = Number(event.target.value);
+  next.disabled = false;
+  renderProgress();
+  save();
+});
+byId('question-form').addEventListener('submit',event => {
+  event.preventDefault();
+  if (state.answers[state.current] === null) return;
+  if (state.current < questions.length-1) {
+    state.current++;
+    save();
+    renderQuestion();
+    return;
+  }
+  const unanswered = state.answers.indexOf(null);
+  if (unanswered !== -1) {
+    state.current = unanswered;
+    save();
+    renderQuestion();
+    return;
+  }
+  state.screen = 'result';
+  save();
+  renderResult();
+});
+document.addEventListener('keydown',event => {
+  if (!state || state.screen !== 'game' || byId('game').hidden || event.ctrlKey || event.altKey || event.metaKey) return;
+  const position = ['1','2','3','4'].indexOf(event.key);
+  if (position === -1) return;
+  event.preventDefault();
+  const choice = byId('options').querySelectorAll('input')[position];
+  choice.click();
+  choice.focus({preventScroll:true});
+});
+window.addEventListener('resize',() => drawTerrain(document.querySelector('main > section:not([hidden]) canvas')));
+state = restore();
+if (state?.screen === 'result') renderResult();
+else if (state?.screen === 'game') renderQuestion();
+else drawTerrain(byId('welcome').querySelector('canvas'));
+
+</script>
+</body>
+</html>
