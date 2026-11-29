@@ -115,9 +115,9 @@ details summary{font-weight:750;cursor:pointer}
     <div>
       <p class="eyebrow">Field Notes</p>
       <h1 id="welcome-title">When it’s your call.</h1>
-      <p class="intro">If your city had money for only one flood defence, who would you protect first? You’ll make decisions like this throughout the game, drawing on the kinds of problems climate researchers and activists have had to work through.</p>
+      <p class="intro">Suppose most countries will sign a climate deal, but scientists say the deal falls short. Would you back it and work to strengthen it, or keep pushing and risk going home without a deal? In each situation, choose what you’d do and which cost you’d be willing to live with.</p>
       <button class="primary" id="start" type="button">Start the game</button>
-      <p class="helper">18 decisions, about 7 minutes</p>
+      <p class="helper">18 decisions, about 9 minutes</p>
     </div>
   </section>
   <section class="game" id="game" hidden aria-labelledby="scenario-title">
@@ -144,7 +144,7 @@ details summary{font-weight:750;cursor:pointer}
       </section>
     </div>
     <details class="details"><summary>How the game works</summary><p>Each answer tells us what you gave more weight to in that particular situation. We compare your choices across the game with six profiles based on their public work, so two people can score close to each other on the same set of answers.</p><ul id="sources"></ul></details>
-    <details class="details"><summary>Real climate work behind the scenarios</summary><p>The situations in the game are invented, but the methods and disagreements come from real climate and environmental work.</p><ul id="climate-work"></ul></details>
+    <details class="details"><summary>Real climate work behind the scenarios</summary><p>These fictional situations draw on the exhibition team’s research into climate activism and international negotiations. The links below show the agreements, speeches and climate science that informed the questions.</p><ul id="climate-work"></ul></details>
     <div class="end-actions"><button type="button" class="secondary" id="restart">Play again</button></div>
   </section>
 </main>
@@ -188,148 +188,150 @@ const people = [
 ];
 
 const climateWork = {
-  cities: ['IPCC · How cities can adapt to climate change','https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/'],
-  attribution: ['World Weather Attribution · How scientists study extreme weather','https://www.worldweatherattribution.org/methods/'],
-  paris: ['UN Climate Change · How countries set and update their climate plans','https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs'],
-  rights: ['UNICEF · The youth climate complaint','https://www.unicef.org/vietnam/press-releases/16-children-including-greta-thunberg-file-landmark-complaint-united-nations'],
-  dams: ['Right Livelihood · The Save the Narmada Movement','https://rightlivelihood.org/the-change-makers/find-a-laureate/medha-patkar-and-baba-amte-narmada-bachao-andolan/'],
-  water: ['Centre for Science and Environment · Sunita Narain’s water work','https://www.cseindia.org/page/sunita-narain'],
-  mapping: ['United Nations · Hindou Oumarou Ibrahim’s community mapping','https://unpartnerships.un.org/hindou-ibrahim'],
-  rivers: ['The Ocean Cleanup · Testing and deploying river interceptors','https://theoceancleanup.com/rivers/'],
-  alerts: ['World Meteorological Organization · Early Warnings for All','https://wmo.int/activities/early-warnings-all'],
-  energy: ['IPCC · Cutting emissions from energy systems','https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-6/'],
-  finance: ['UN Climate Change · Introduction to climate finance','https://unfccc.int/topics/introduction-to-climate-finance']
+  paris: ['UN Climate Change · The Paris Agreement','https://unfccc.int/process-and-meetings/the-paris-agreement'],
+  copenhagen: ['Earth Negotiations Bulletin · The 2009 Copenhagen talks','https://enb.iisd.org/copenhagen-climate-change-conference-cop15/summary-report'],
+  figueres: ['UN Climate Change · How Figueres helped bring the Paris Agreement together','https://unfccc.int/about-us/the-executive-secretary/former-executive-secretary-ms-christiana-figueres'],
+  summit: ['NPR · Thunberg’s address to world leaders at the 2019 UN Climate Action Summit','https://www.npr.org/2019/09/23/763452863/transcript-greta-thunbergs-speech-at-the-u-n-climate-action-summit'],
+  conversation: ['Outrage + Optimism · Figueres’s conversation with Thunberg about the school strikes','https://www.outrageandoptimism.org/episodes/striking-climate-greta-thunberg'],
+  rights: ['UNICEF · The 2019 complaint from sixteen young climate campaigners','https://www.unicef.org/jamaica/press-releases/16-children-including-greta-thunberg-file-landmark-complaint-united-nations'],
+  youth: ['Yale · Research on the Greta Thunberg effect','https://climatecommunication.yale.edu/publications/the-greta-thunberg-effect/'],
+  warming: ['Climate Action Tracker · How projections have changed since Paris','https://climateactiontracker.org/global/historical-progress/'],
+  ipcc: ['IPCC · The science behind 1.5°C and the remaining carbon budget','https://www.ipcc.ch/report/ar6/syr/resources/spm-headline-statements/'],
+  fund: ['Gulbenkian Foundation · How Thunberg directed her climate prize money','https://gulbenkian.pt/en/news/the-gulbenkian-prize-for-humanity-supports-several-environmental-causes/'],
+  mission: ['Yale · Figueres, collaboration and Mission 2020','https://environment.yale.edu/news/article/a-chance-to-recreate-the-world-former-climate-leader-offers-words-of-hope'],
+  speech: ['TED · Thunberg on what to do with the science we already have','https://www.ted.com/talks/greta_thunberg_the_disarming_case_to_act_right_now_on_climate_change'],
+  trials: ['IPCC · Cutting emissions from power and other energy systems','https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-6/']
 };
 
-// Each choice combines a few priorities. The points stay out of view
-// during play, so the choices read as decisions rather than score buttons.
+// Choices describe which cost a player is willing to accept. Each one
+// draws on several approaches, and the score stays hidden during play.
 const questions = [
- ['Heat research','Which streets get help before summer?',
-  'Your city wants to put shade and drinking water where they’ll do the most good, but the official weather station is at the airport and can’t tell you which streets get hottest. Volunteers offer to measure temperatures around town, and the council has asked what it should do with the small budget it can spend this summer.',
-  'What would you ask the council to do first?',[
-   ['Try shade on two very different streets and measure how much cooler each one gets at the busiest time of day.','You wanted to see how much shade helped under real conditions before buying more of it.',{4:2,5:3,2:1}],
-   ['Get the health, roads and parks departments to agree which sites each will cover and who will maintain them.','You wanted departments to split up the work and agree who would look after it.',{6:3,7:2,5:1}],
-   ['Start with outdoor workers and residents who have nowhere cool to go, and let them help pick the first sites.','You put people with fewer ways to get out of the heat at the front of the queue.',{2:3,3:2,0:1}],
-   ['Ask the council to publish where it will act this summer, with dates people can check as the heat sets in.','You wanted residents to be able to tell whether the council was acting before summer.',{1:3,0:2,4:1}]],'cities'],
- ['Fairness','When a clean energy project costs people their homes',
-  'A proposed hydroelectric dam could replace some electricity from coal, but its reservoir would flood several villages. The developer says it will compensate landowners, which leaves out families who rent their homes or earn a living fishing the river.',
-  'If you could put one condition on approval, what would it be?',[
-   ['Make the developer show how renters and fishing families will replace what they lose, and hold approval until that’s covered.','You made protection for families who would lose their homes or livelihoods a condition of approval.',{2:3,7:2,1:1}],
-   ['Commission an independent comparison of the dam and other ways to supply the same electricity, including their costs to local families.','You asked for an independent comparison that counted the costs people would face.',{4:3,5:2,2:1}],
-   ['Give representatives chosen by the villages a seat at the table with the authority to change the plan.','You wanted villagers to have enough authority to change the project itself.',{3:3,6:2,2:1}],
-   ['Publish the list of people who qualify for compensation and hold a hearing before a final decision is made.','You made the compensation rules public while people still had time to challenge them.',{1:3,7:2,0:1}]],'dams'],
- ['Climate science','How much did climate change affect the heatwave?',
-  'You’re helping a research team study a recent heatwave. The first analysis suggests that warming made it more likely, but part of the team’s temperature record is missing and a reporter wants an answer today.',
-  'What should the team do before the interview?',[
-   ['Say what the first analysis suggests, explain the gap in the record and tell the reporter when you expect to know more.','You wanted to share a timely answer and be clear about what the team still had to check.',{1:3,0:2,7:1}],
-   ['Talk to residents and health workers about when the heat did the most damage, then check whether your analysis covers those hours.','You used people’s experience to check whether the study was measuring the right part of the heatwave.',{3:3,2:2,4:1}],
-   ['Run the analysis with a second temperature record and compare the two estimates before quoting a number.','You wanted a second analysis before giving the reporter a figure.',{5:3,4:2,0:1}],
-   ['Agree with weather and health agencies on a common way to describe the event so their public advice makes sense together.','You worked toward a common explanation people could hear from several agencies.',{6:3,7:2,4:1}]],'attribution'],
- ['Negotiation','A climate agreement that some countries won’t sign',
-  'You’re helping put together a climate agreement. Several governments want every country to cut emissions by the same percentage, but some poorer countries say the cost would be too high unless wealthier countries help pay for the change.',
-  'What would you put forward at the next meeting?',[
-   ['Ask countries that are ready to test one part of the proposal to share what it costs before everyone commits.','You suggested testing what governments could do before asking all of them to sign on.',{5:3,0:2,6:1}],
-   ['Let governments set their own targets, but get them to agree to publish progress and come back regularly with stronger plans.','You gave countries room to set their targets and asked them to return with stronger plans.',{6:3,7:2,3:1}],
-   ['Ask the countries that can least afford the cuts what kind of support would make the agreement realistic for them.','You started with what the countries facing the toughest financial constraints said they needed.',{2:3,3:2,4:1}],
-   ['Ask every government to put its proposed cuts and funding on the record before the talks end.','You wanted people outside the talks to see exactly what each government was offering.',{1:3,0:2,6:1}]],'paris'],
- ['Adaptation funding','One flood budget, two very different risks',
-  'A riverfront city can pay for one big flood project this year. Protecting the business district would prevent more damage in money terms, but families in a lower-income neighbourhood have been flooded repeatedly and many couldn’t afford to move even if they wanted to.',
-  'Where would you put the money first?',[
-   ['Start in the neighbourhood where flooding leaves families with the fewest options, and publish the criteria for choosing it.','You judged the project by what a flood would mean for the people living there.',{2:3,1:2,7:1}],
-   ['Try a smaller flood measure at both sites before committing the budget, so you can compare how much each helps.','You wanted evidence from both sites before spending most of the money in one place.',{5:3,4:2,0:1}],
-   ['Give residents from both areas a say in deciding what the project should protect, including homes and routes to schools.','You asked residents to help decide what the city should count as worth protecting.',{3:3,4:2,2:1}],
-   ['Get businesses to help pay for protection in their district so the public budget can cover more of the residential work.','You tried to make the budget go further by bringing businesses into the funding agreement.',{6:3,7:2,2:1}]],'cities'],
- ['Public communication','What do you tell people when the emissions numbers disappoint?',
-  'A city promised to cut emissions, but the draft annual report shows that they barely fell. Some people on the council want to wait until they can announce new measures, even though residents were told they’d get the figures this week.',
-  'What would you say in this week’s update?',[
-   ['Publish the figures and the original target together, and give a date for the council’s response.','You wanted the public to see the size of the missed target before the council announced its next plan.',{1:3,0:2,7:1}],
-   ['Show which figures you’ve verified and explain what still needs checking before you say why emissions stayed high.','You made it clear which conclusions the figures could support at that point.',{4:3,1:2,7:1}],
-   ['Ask the transport, housing and energy teams to explain the numbers together and name a change each can deliver.','You used the report to get several departments to take responsibility for what happens next.',{6:3,7:2,3:1}],
-   ['Ask residents in the areas most affected by pollution what they want explained, then make sure the report answers them.','You let the people living with the pollution shape what the council had to answer for.',{2:3,3:2,1:1}]],'paris'],
- ['Environmental engineering','A river barrier that also has to let boats through',
-  'Your team is testing a floating barrier that catches plastic before it reaches the sea. It works in dry weather, but nobody is sure how it will behave during monsoon floods, and fishers say the current design could block their boats.',
-  'What would you do before installing a permanent barrier?',[
-   ['Measure the river flow, map where boats pass and calculate what the barrier would have to withstand in a flood.','You wanted to know what the river and boat traffic would demand of the design.',{4:3,7:2,2:1}],
-   ['Test a removable section in changing river conditions and stop the trial if boats can’t get past it safely.','You pushed for a test that could be stopped if it got in people’s way.',{5:3,0:2,4:1}],
-   ['Give the fishers a say in where it goes and agree that a safe passage must stay open before installation can begin.','You made safe access for people who use the river part of the design decision.',{2:3,3:2,7:1}],
-   ['Have the river authority publish the safety limits and say who will remove the barrier if conditions go beyond them.','You wanted everyone to know who was responsible if the barrier became unsafe.',{1:3,0:2,2:1}]],'rivers'],
- ['Climate and water','When a village wants to keep its own water rules',
-  'A drought programme offers money for village water tanks, but its standard design assumes most of the rain falls steadily. One village says that its older system fills several small ponds during sudden downpours and has asked to use the money to repair those instead.',
-  'How would you handle the village’s request?',[
-   ['Let villages use a different design if it meets the same water supply goals, and agree how they’ll check it each year.','You wanted a lasting funding rule that left room for places to do things differently.',{7:3,6:2,2:1}],
-   ['Ask residents who maintain the ponds to show how the system works, then have them write the repair plan with the engineers.','You gave the people who keep the ponds working a role in writing the plan.',{3:3,2:2,7:1}],
-   ['Repair one pond first and measure how much water it holds through the dry season before deciding on the others.','You wanted to see whether the repair worked through a full dry season before doing more.',{5:3,4:2,7:1}],
-   ['Ask the programme to publish why it insists on a standard design and give villages time to challenge that rule.','You asked the programme to explain its rule publicly and let villages contest it.',{1:3,0:2,4:1}]],'water'],
- ['Community knowledge','What the satellite can’t tell you',
-  'A drought relief plan uses a satellite map to mark water sources. Pastoralist families say several of the marked ponds dry up before their herds arrive, and they point out other wells that aren’t on the map at all.',
-  'How would you settle what goes on the map?',[
-   ['Have families mark their seasonal routes and wells together, and give them a way to correct the map later.','You put the people who use the wells in charge of keeping their local information up to date.',{3:3,7:2,4:1}],
-   ['Send teams to check which wells and ponds actually hold water along the routes in the driest months.','You checked what was usable on the ground when the plan would matter most.',{4:3,1:2,5:1}],
-   ['Try the revised map with two groups on their next journey and use what they find to correct it before distributing it.','You wanted the new map tested on real journeys before relying on it widely.',{5:3,0:2,4:1}],
-   ['Get neighbouring communities and the water office to agree on how to share and update information about the wells.','You tried to make cooperation between neighbouring communities last beyond this drought.',{6:3,7:2,3:1}]],'mapping'],
- ['Campaign strategy','The coal plant is staying open longer than promised',
-  'A regional government said it would retire a coal plant next year. It now wants to keep the plant open because replacement power is running late, and campaigners have a week before the new plan goes up for a vote.',
-  'If you’re part of the campaign, what do you do with that week?',[
-   ['Put the original promise and the new dates side by side, and ask officials to defend the delay at the vote.','You wanted the people changing the timetable to account for it in public.',{1:3,0:2,7:1}],
-   ['Work with plant workers and residents near the plant to decide which protections they want included before the vote.','You began with the people whose jobs or health would be directly affected by the decision.',{2:3,3:2,4:1}],
-   ['Bring the utility, unions and government together to agree on a closure timetable each can actually deliver.','You looked for a new timetable that the groups responsible for it would all stand behind.',{6:3,7:2,5:1}],
-   ['Ask the utility to test replacement power and storage during peak hours so the case for keeping the plant open can be checked.','You wanted to test whether the plant was still needed during the hours when power demand was highest.',{5:3,4:2,0:1}]],'energy'],
- ['Climate and rights','Who gets heard after repeated flooding?',
-  'After several floods, a city says it will rebuild schools but hasn’t explained where children should study while work is underway. A group of students wants to raise the problem at the next council meeting, where the committee has time to hear only one presentation on the recovery plan.',
-  'How would you use that time?',[
-   ['Ask the committee to hear from students who have missed the most school and require it to respond to what they need.','You gave priority to children whose schooling had been disrupted the most.',{2:3,7:2,1:1}],
-   ['Put students, school staff and the recovery team on the same panel and ask them to agree on the next decision date.','You used the slot to bring the students and the people responsible for recovery into one discussion.',{6:3,1:2,3:1}],
-   ['Give the students the whole slot and let them decide what to share and what they want the council to change.','You let the students speak for themselves and set out their own demands.',{3:3,2:2,0:1}],
-   ['Use school attendance and closure records to show which children are still out of class and which areas need help first.','You used the records to make gaps in the recovery plan visible.',{4:3,1:2,7:1}]],'rights'],
- ['Reading the evidence','Did the new bus routes really cut emissions?',
-  'A city says its new bus routes cut emissions because its diesel bill fell. Then you notice that some routes were cancelled at the same time, which means the city may simply be running fewer buses while passengers find other ways to travel.',
-  'How would you respond to the claim?',[
-   ['Publish the change in fuel use alongside the change in service, then check passenger trips for the next three months.','You wanted the city to keep reporting enough information to tell whether its claim held up.',{4:3,7:2,1:1}],
-   ['Correct the headline now and show which passengers lost service, even if the full emissions figure will take longer to calculate.','You wanted to correct a misleading claim while the public could still question the cuts.',{1:3,0:2,2:1}],
-   ['Ask people on the cancelled routes how they now get around and let them help decide which effects should be measured.','You asked the people affected to help decide what the city’s figures had missed.',{3:3,4:2,2:1}],
-   ['Get the transport and climate teams to agree on a joint measure that includes trips people take after their bus is cancelled.','You wanted the departments to agree how they would measure the effect of the same decision.',{6:3,7:2,1:1}]],'cities'],
- ['Early warnings','Who actually received the flood warning?',
-  'A district sent a text alert before the last flood, but people in several villages say they never saw it. The next round of heavy rain is expected soon, and you’ve been asked to help fix the warning system before then.',
-  'What would you change first?',[
-   ['Test texts and local announcements in a few villages this week, then ask households which warning arrived in time.','You wanted to test which warning actually reached people before the next flood.',{5:3,0:2,4:1}],
-   ['Ask residents who missed the alert how they normally hear urgent news, and put local volunteers in charge of choosing how it goes out.','You let the people who missed the alert choose a way they could actually be reached.',{3:3,2:2,6:1}],
-   ['Publish the villages the alert failed to reach and ask officials to explain what they’ll fix before the next storm.','You wanted to make the gaps obvious while the district still had time to do something about them.',{1:3,0:2,6:1}],
-   ['Get the weather office, local radio and village councils to agree who sends each warning and who checks that it got through.','You set out how the different groups would work together every time a warning went out.',{6:3,7:2,2:1}]],'alerts'],
- ['Energy and equity','Who can afford to use the rooftop solar grant?',
-  'A government offers households a rebate for putting up solar panels, but you have to own your home and pay the installer upfront. The scheme is popular with homeowners, while renters and families without savings help fund it through taxes but can’t use it.',
-  'What change would you argue for first?',[
-   ['Reserve part of the money for low-income households and offer the discount at the point of purchase.','You made the grant easier to use for people who couldn’t pay the whole cost upfront.',{2:3,7:2,1:1}],
-   ['Give renters and housing associations a role in writing rules for shared solar so tenants can benefit too.','You asked renters to help write the rules that would give them access to the scheme.',{3:3,6:2,2:1}],
-   ['Try two designs in similar neighbourhoods and compare who takes them up and how much electricity they generate.','You looked for evidence on which scheme reached more households and actually produced power.',{5:3,4:2,2:1}],
-   ['Publish who has benefited so far and ask the agency to give a date for changing the eligibility rules.','You wanted the agency to show who the grant left out and commit to a date for dealing with that.',{1:3,0:2,4:1}]],'energy'],
- ['Adaptation research','Can another coast use the same flood defence?',
-  'A coastal town restored mangroves along part of its shoreline to help reduce flooding. A neighbouring town wants to copy it, even though its coastline is more exposed to waves and fishing boats launch from the area where the trees would go.',
-  'What would make you comfortable recommending the project?',[
-   ['Try a small restoration first and agree when you’ll check whether the trees survive and help before expanding it.','You wanted to see if the project worked on this coast before committing to a larger site.',{5:3,4:2,7:1}],
-   ['Compare waves and flood levels at both sites and assess what moving the boat launch would cost fishers.','You asked whether the evidence from the first site would hold up in the new one.',{4:3,2:2,1:1}],
-   ['Have fishers and coastal residents work with the researchers to choose a site that leaves enough space for boats.','You gave people who use the shore every day a say in where the project went.',{3:3,2:2,5:1}],
-   ['Get the two towns and the fisheries department to agree who will manage the new site and monitor it over time.','You made sure the project would have people responsible for it after the trees were planted.',{6:3,7:2,4:1}]],'cities'],
- ['Climate finance','The aid was promised, but the money is late',
-  'A climate adaptation fund agreed to pay for flood repairs in several districts. The money is held up, and while wealthier districts can borrow to keep work going, smaller ones are about to lose their contractors just before the rainy season.',
-  'What would you do with the limited cash that is available now?',[
-   ['Send it first to districts that would otherwise have to stop work, and make the eligibility rules public.','You put the places that couldn’t borrow money first so they could keep repairs going.',{2:3,0:2,1:1}],
-   ['Get the fund and contractors to agree on part payments and specific dates that will let districts keep work going.','You worked out a payment schedule that the fund, districts and contractors could all use.',{6:3,7:2,1:1}],
-   ['Publish what was promised, what arrived and which districts can claim money this week.','You wanted everyone to see how far the payments had fallen behind and what districts could still access.',{1:3,0:2,7:1}],
-   ['Try sending money directly to a small group of districts, then expand that route if it is quicker and can be checked.','You tested a faster way of getting money to the districts before changing the whole process.',{5:3,4:2,0:1}]],'finance'],
- ['Research priorities','Where should the researchers put the next heat sensor?',
-  'A heat research team has one spare sensor. A crowded shopping area has plenty of visitors but already has nearby readings, while outdoor workers at the edge of town report heat illness in an area the team barely measures.',
-  'How would you choose where to put it?',[
-   ['Ask the workers where they spend the hottest hours and let them help place the sensor.','You let the people exposed to the heat point researchers to where it was most important to measure.',{3:3,2:2,1:1}],
-   ['Move the sensor between the two areas on comparable days and compare readings before choosing a permanent site.','You wanted comparable readings before deciding which area needed long-term monitoring.',{4:3,5:2,7:1}],
-   ['Place it where workers have reported heat illness and tell the health team why you chose that site.','You acted on the reports of illness so the health team could respond quickly if the readings confirmed the concern.',{0:3,1:2,4:1}],
-   ['Put it where the health and labour departments agree they can act on the readings and commit to regular checks.','You tied the measurements to an agreement about who would use them.',{7:3,6:2,1:1}]],'cities'],
- ['Putting policy to work','Who makes sure the climate plan happens?',
-  'The city says its new climate plan will make buses cleaner and protect schools from extreme heat. The plan has targets, but the next administration will be the one that has to fund most of the work.',
-  'If you could ask the city to add one thing to the plan, what would it be?',[
-   ['Give each department a budget, name who is responsible for the work and require a regular progress review.','You wanted people to be able to carry the plan out even after the leadership changed.',{7:3,6:2,1:1}],
-   ['Check how well the first changes at schools and on bus routes are working before the city expands them.','You asked the city to check whether its first changes made a difference in practice.',{4:3,5:2,7:1}],
-   ['Let people using the buses and schools sit on the group that decides what to do first and what to change later.','You gave the people who would use the improvements an ongoing role in shaping them.',{3:3,2:2,7:1}],
-   ['Set public dates for the first milestones and require the city to explain any delays when it misses one.','You made it possible for residents to check what had happened and ask about delays.',{1:3,0:2,7:1}]],'paris']
+ ['Personal question','Where would you start with a climate promise?',
+  'A city says its 2030 plan is compatible with keeping global warming to 1.5°C. You’ve never looked at its emissions figures before and have one evening to figure out where you could be useful. What you do first will shape what you notice next.',
+  'How would you personally start making sense of the problem?',[
+   ['Trace one claim back to the figures it uses, even if you learn very little about the rest of the plan.','You started by finding a claim you could check for yourself.',{4:3,5:2,1:1}],
+   ['Ask one group living with the effects of heat or flooding what the plan misses, knowing you’ll hear only one part of the city’s story.','You began with the people who could tell you what the plan looked like from where they lived.',{3:3,2:2,4:1}],
+   ['Find the next vote and see who can change the plan before then, although you’ll have to come back to the harder science later.','You looked for the point where the plan could still be changed.',{0:3,1:2,6:1}],
+   ['Sketch out what the city, the state and local businesses each control, even if that leaves you with questions about the emissions figures.','You started by figuring out what each group could actually do.',{6:3,7:2,4:1}]],'ipcc'],
+ ['Climate diplomacy','What do you ask governments to sign?',
+  'After a summit ends without the agreement you wanted, you get another chance. Scientists have shown how quickly global emissions need to fall, but governments disagree about who should cut first and several major emitters say they’ll walk if you set their targets for them.',
+  'Which proposal would you take into the next round of talks?',[
+   ['Let each country set its own cuts and require regular reviews, even though the first pledges might fall short together.','You accepted weaker initial pledges to get more countries into a process that could improve them.',{6:3,7:2,1:1}],
+   ['Get a smaller group to sign up for deeper cuts now, even if countries outside it account for much of the world’s emissions.','You backed faster cuts where they were possible and accepted narrower participation.',{0:3,5:2,7:1}],
+   ['Give lower-income countries more room while asking the wealthiest to move first, even if the argument over who owes what drags out the deal.','You put a fair share of the effort ahead of a quick agreement.',{2:3,3:2,6:1}],
+   ['Agree on common emissions reporting first and leave the size of the cuts open, even if the summit ends without any new targets.','You put a shared way to check future promises ahead of securing new promises at this meeting.',{4:3,1:2,7:1}]],'copenhagen'],
+ ['Climate evidence','What does a lower warming projection actually prove?',
+  'A research group estimates less warming by 2100 under current policies than it projected several years ago. A new treaty was signed in between, but renewable energy also got cheaper and some countries changed their policies for reasons of their own. An exhibition has room for just one chart.',
+  'What would you put on the board?',[
+   ['Show the change and mark when the treaty was signed, with a note that several things may explain it, even if some viewers still read the timeline as cause and effect.','You made the historical change easy to grasp and accepted a risk that people might infer too much from the timing.',{1:3,0:2,4:1}],
+   ['Show warming under current policies and under full delivery of pledges, even though the chart won’t answer how much the treaty achieved.','You focused on the difference between policies in place and promises yet to be delivered.',{4:3,7:2,1:1}],
+   ['Compare policy changes in a handful of countries where the evidence is strongest, knowing that examples from a few places can’t settle the global question.','You wanted a closer look at what changed before making a claim about the whole world.',{5:3,4:2,3:1}],
+   ['Show how different levels of warming would affect the places most at risk, even if the chart says little about which policy deserves credit.','You put the consequences for vulnerable places ahead of the question of credit.',{2:3,3:2,0:1}]],'warming'],
+ ['Youth organising','How much should a school strike ask of people?',
+  'The emissions data are ready, and your city will vote on its climate plan this Friday. Students want a walkout big enough to get noticed before the vote, but those with exams or strict attendance rules would be taking a much bigger risk than others.',
+  'What kind of action would you organise?',[
+   ['Call the walkout for Friday and make it clear who can opt out, accepting that the people who will be seen may mostly come from schools with more freedom.','You used the moment before the vote to make a visible demand, even with uneven participation.',{0:3,1:2,6:1}],
+   ['Arrange several smaller events around school hours so more students can take part, although none may draw as much attention as a single walkout.','You made it easier for people in different schools to join, even if the action would look smaller.',{2:3,3:2,6:1}],
+   ['Ask students to run two kinds of events and record which gets more interest, with less time left to repeat either one before the vote.','You wanted to learn what would actually bring students in, even under a tight deadline.',{5:3,4:2,0:1}],
+   ['Use the week to secure a hearing and train students to question councillors on the figures, knowing you might lose the momentum for a public strike.','You put time into getting students a chance to question the people who could change the plan.',{6:3,7:2,4:1}]],'conversation'],
+ ['Climate science','What should a minister hear about 1.5°C?',
+  'A scientist has five minutes with a minister who wants to know how much more carbon dioxide can be released while there’s still a chance of limiting warming to 1.5°C. The estimate changes with the chance of success you choose and with assumptions about other greenhouse gases. The minister is about to make a decision on a new fossil-fuel project.',
+  'How would you use the five minutes?',[
+   ['Lead with a central estimate and the urgency of the decision, accepting that the minister may remember the number and forget the assumptions.','You led with the information most likely to reach the decision in time.',{0:3,1:2,4:1}],
+   ['Spend the time showing how the estimate changes under different assumptions, even if the minister leaves without a single number to use.','You wanted the minister to understand how much the figures depend on the assumptions.',{4:3,5:2,7:1}],
+   ['Ask the minister to say what level of risk is acceptable and for whom, knowing that leaves less time to go through the modelling.','You put the distribution of climate risk into a discussion that could otherwise have stayed technical.',{2:3,3:2,4:1}],
+   ['Agree on a written rule for how the ministry will use the budget in this and future decisions, even if you can’t cover every uncertainty in the meeting.','You tried to make the science part of how the ministry would make decisions after this meeting.',{7:3,6:2,4:1}]],'ipcc'],
+ ['Climate and children’s rights','What would you ask a rights body to do first?',
+  'A youth coalition is weighing a complaint about weak national climate policies. Its scientists can estimate how much emissions add to future warming, while families can describe risks to children growing up in flood-prone areas. The coalition can afford to develop one request fully this year.',
+  'Which request would you put most of the work into?',[
+   ['Ask for a public finding on the risks to children, even if the finding cannot require any immediate cuts.','You backed a finding that could put pressure on governments without changing policy on its own.',{1:3,0:2,2:1}],
+   ['Ask for a formal role for affected children in reviewing the next national climate plan, even though it could be years before they see a change.','You used the complaint to give young people a lasting say in national decisions.',{3:3,7:2,2:1}],
+   ['Ask for a fresh, independent assessment linking emissions plans to the risks children face, even though that delays a direct demand on the government.','You chose to strengthen the evidence tying national policy to risks for children.',{4:3,5:2,2:1}],
+   ['Ask agencies to agree on specific protections for the children at greatest near-term risk, while keeping the wider dispute about emissions open.','You prioritised protections the agencies could deliver for children facing serious risks now.',{2:3,6:2,0:1}]],'rights'],
+ ['Following up after Paris','Which weakness in a climate pledge matters most?',
+  'Countries have agreed to bring forward their own emissions plans. Some can track emissions closely, while others lack the equipment and staff to do the same. There’s enough support at the next meeting to strengthen one part of the system.',
+  'What would you press for first?',[
+   ['Make departures from each country’s pledge visible in a public report, even if it initially highlights the countries with better records.','You chose to make gaps in delivery visible right away, despite uneven reporting.',{1:3,0:2,4:1}],
+   ['Spend the first round of support helping countries collect reliable emissions figures, even if that puts off stronger reviews.','You wanted governments to be judged using figures they had the resources to collect reliably.',{4:3,2:2,5:1}],
+   ['Get countries to agree when every plan must be revisited, even if they keep very different ways of measuring progress for now.','You prioritised a deadline all countries could return to.',{7:3,6:2,0:1}],
+   ['Have local researchers and communities help check national reports, even if it makes it harder to compare every country in exactly the same way.','You gave people closer to the effects of the plans a way to test what their governments report.',{3:3,2:2,1:1}]],'paris'],
+ ['Public communication','Can you use a survey to say a campaign worked?',
+  'A survey finds that people who know more about a climate campaigner are also more willing to act. It can’t tell you whether the campaign caused that willingness or whether people who already cared were more likely to hear about it. Your team has to decide where to put its next month of work.',
+  'What would you do with that finding?',[
+   ['Share the link the survey found and use the attention to recruit volunteers now, even though the announcement may travel without its caveat.','You used an interesting finding to reach people while being aware that the caveat might get lost.',{1:3,0:2,6:1}],
+   ['Spend the month testing two ways of reaching people who aren’t already involved, which means giving up a bigger campaign launch.','You traded a larger launch for a chance to find out what actually changes people’s minds.',{5:3,4:2,7:1}],
+   ['Ask people who rarely hear the campaign what they would need to join in, even though their answers won’t tell you how the general public would respond.','You tried to hear from people the survey’s headline could easily overlook.',{3:3,2:2,4:1}],
+   ['Use the study to get interested groups to agree on a longer follow-up, knowing it may take months before you can show whether anyone actually acted.','You used the finding to build a collaboration that could check what people ended up doing.',{6:3,7:2,4:1}]],'youth'],
+ ['Climate summits','Is the seat inside the summit worth it?',
+  'Your youth group is offered access to a closed meeting on national emissions plans. You can bring the science and put questions to negotiators, but the terms say you can’t quote what anyone says. Outside, a public event already has a platform for those same questions and much less access to the people making the decisions.',
+  'With enough people to do only one properly, which would you choose?',[
+   ['Use the private meeting to challenge the negotiators in person, even though the public may never find out how they answered.','You accepted less public scrutiny in exchange for access to those working on the plans.',{6:3,7:2,4:1}],
+   ['Put the questions on the public stage and ask for replies on the record, even if officials choose to ignore the event.','You put the questions in public where people could keep asking them after the summit.',{1:3,0:2,6:1}],
+   ['Give the seat to a group from a place already experiencing severe climate losses, even if its priorities differ from yours.','You gave the opportunity to people with more at stake and accepted that they might use it differently.',{2:3,3:2,6:1}],
+   ['Publish your own review of the pledges against the emissions data, even though you lose both the private conversation and the live audience.','You put your limited time into evidence that people could return to after the summit.',{4:3,5:2,1:1}]],'summit'],
+ ['Climate funding','Where would a climate prize do the most good?',
+  'Your group receives a climate prize big enough to fund one effort properly. Coastal communities need help responding to floods, while researchers could use the same money to test tools that might improve warnings in several regions. You’ll need to explain your choice in public.',
+  'Where would you put the money?',[
+   ['Give it to the communities facing the most immediate losses for measures already available, even if the money helps fewer places overall.','You gave priority to places facing urgent harm and accepted a smaller reach.',{2:3,0:2,7:1}],
+   ['Pay for a field trial of the warning tools, accepting that the work might fail and that some places needing help now would have to wait.','You took a research risk for something that could help more places if it worked.',{5:3,4:2,7:1}],
+   ['Give affected communities control of the award and let them choose how to spend it, even if their choices make it hard to measure a single outcome.','You wanted people in the affected places to control the money rather than inherit your priorities.',{3:3,2:2,7:1}],
+   ['Use the award to get public agencies to match the funding, knowing that the extra money may come with slower decisions and conditions on what you can fund.','You tried to make the award go further through partners and accepted less speed and flexibility.',{6:3,7:2,1:1}]],'fund'],
+ ['Who sits at the table','Who would you invite before writing the first draft?',
+  'Reaching the emissions cuts in a proposed agreement will take action by national governments, cities and businesses. The organising team can run one small drafting session before the formal negotiations, so whoever gets invited will have more influence over what everyone else sees first.',
+  'Who would you ask to help write that draft?',[
+   ['Start with the largest emitters, since they can deliver much of the cut, even if their draft sets a low starting point.','You put the people who could deliver the largest cuts at the table early.',{6:3,7:2,0:1}],
+   ['Start with small island states and groups facing the worst impacts, even if the resulting draft has less backing from major emitters.','You gave more influence to the places that had the most to lose from a weak agreement.',{2:3,3:2,1:1}],
+   ['Start with analysts and the city teams already testing cuts, even if they have less authority to win national support.','You gave the people with evidence and working examples more influence over the first draft.',{5:3,4:2,7:1}],
+   ['Run an open drafting session with published proposals, accepting that governments may be less willing to discuss compromises in front of an audience.','You wanted people to see who had shaped the draft, even if that made compromise harder.',{1:3,3:2,6:1}]],'figueres'],
+ ['Climate pledges','Would you keep a deal that falls short of 1.5°C?',
+  'You’re part of a negotiating team whose draft could get wider support than any earlier proposal. The scientists briefing the talks say its combined pledges are still too weak for a credible 1.5°C pathway, and there’s a chance that reopening the draft could lose several countries.',
+  'What would you argue for before the deadline?',[
+   ['Adopt it with a date to come back with stronger targets, accepting that the shortfall could last until then.','You put broad participation first and relied on a later round to improve the cuts.',{6:3,7:2,4:1}],
+   ['Keep negotiating stronger near-term cuts, even if it costs the meeting an agreement and the next chance is months away.','You wanted targets closer to the science now, even with a real risk of leaving empty-handed.',{0:3,1:2,2:1}],
+   ['Have countries that are ready to move faster launch a separate plan, even though a second track could make the broader agreement harder to coordinate.','You gave faster movers a way to act while accepting a more complicated set of commitments.',{5:3,0:2,6:1}],
+   ['Ask for stronger support for the countries most vulnerable to warming before agreeing, even if there’s less negotiating time left to close the emissions gap.','You put protection for people facing serious harm into the deal, even before all the emissions questions were settled.',{2:3,3:2,7:1}]],'paris'],
+ ['Climate engineering','When should a city commit to cleaner technology?',
+  'A coalition wants to cut emissions before 2030. It can buy clean technology that works today, or put some of the money into testing an alternative that could cut more emissions later. The budget can’t cover a full roll-out and a serious trial at the same time.',
+  'Which way would you use the budget?',[
+   ['Buy the proven option for the biggest sources now, knowing that a large contract could make it expensive to switch later.','You chose emissions cuts you could count on soon, even if the contract would reduce future options.',{0:3,4:2,7:1}],
+   ['Fund the trial and make the remaining purchases smaller, accepting that you may miss part of the early cuts if the trial fails.','You accepted smaller near-term cuts to find out whether a better option could work.',{5:3,4:2,7:1}],
+   ['Start with sites where the change also helps communities living near the worst pollution, even if those sites achieve fewer carbon cuts per rupee.','You wanted the investment to benefit communities that had been carrying other costs of the fossil-fuel system.',{2:3,3:2,4:1}],
+   ['Get the coalition’s buyers to commit to common requirements that either technology could meet, even if agreeing them delays orders.','You wanted the buyers to create a market together before signing separate contracts.',{6:3,7:2,5:1}]],'trials'],
+ ['What counts as progress?','How would you judge the next year of climate work?',
+  'Several cities, companies and campaign groups have joined an effort to speed up emissions cuts. Some have already changed what they buy, while others have signed on but won’t report emissions until much later. The coalition can collect one new kind of evidence before its next public update.',
+  'What would you ask the team to spend that time on?',[
+   ['Document which promises were missed and who had the power to keep them, even if you can’t yet show what happened to total emissions.','You chose evidence that would show who had followed through on a public commitment.',{1:3,0:2,7:1}],
+   ['Measure emissions changes at sites with reliable records, knowing the rest of the coalition may look less important simply because it’s harder to measure.','You prioritised changes you could verify, even if the sample was uneven.',{4:3,5:2,7:1}],
+   ['Get the whole coalition to adopt the same reporting system, even though you’ll have fewer new results to publish this year.','You used the year to make future comparisons more useful across the coalition.',{7:3,6:2,4:1}],
+   ['Ask people affected by the new policies where the changes were actually felt, even if those accounts can’t be turned into one emissions total.','You looked at how the policies worked for people who would otherwise show up only as numbers.',{3:3,2:2,1:1}]],'mission'],
+ ['Personal question','What would you check before changing your mind?',
+  'Someone you respect says a climate campaign changed government policy. Another person you trust credits years of negotiation, and both point to events that really happened. There’s no deadline and nobody is asking you to defend either view yet.',
+  'What would you personally look at first to decide what you believe?',[
+   ['Read the underlying estimates and try to find a similar country where the campaign or the deal played out differently. That takes time, and you still might not find a fair comparison.','You looked for a comparison that could make the competing explanations easier to separate.',{4:3,5:2,7:1}],
+   ['Follow the record of who changed their position and when, knowing an official record leaves out much of what happened privately.','You started with the public commitments and checked when decision-makers moved.',{1:3,7:2,4:1}],
+   ['Talk to someone who campaigned and someone who was affected, knowing their experiences only tell part of the story.','You began with people who could explain what the policy and campaign looked like on the ground.',{3:3,2:2,4:1}],
+   ['Ask the people involved in talks what made it possible for them to agree, accepting that they may give their own work more credit.','You wanted to understand what helped decision-makers move before deciding which explanation mattered more.',{6:3,7:2,4:1}]],'warming'],
+ ['Climate communication','What would you say to a room that already knows the science?',
+  'You have one speech at a climate summit. The people in the room have seen the projections, but several delegates say they can’t go home with a plan that sounds impossible to deliver. Scientists say delay makes the same temperature goal harder to reach. You have enough time to develop one main point.',
+  'What would you make the speech about?',[
+   ['Name who has delayed action and describe what waiting means for the emissions budget, even if the delegates you need stop listening.','You made the cost of delay clear and accepted that some people would react badly to being challenged.',{0:3,1:2,4:1}],
+   ['Describe a route that most governments could start on and invite them to agree on the next step, even if it makes the urgency sound less stark.','You chose to give reluctant governments a way into the discussion they might actually follow.',{6:3,7:2,0:1}],
+   ['Give most of the time to the places facing the greatest risks and what they’re asking for, even if you can’t lay out a plan the whole room can sign.','You used the speech to make room for the people who could least afford another delay.',{2:3,3:2,1:1}],
+   ['Compare what will happen under the policies on the table and under faster cuts, even if the technical explanation leaves less time for a memorable demand.','You wanted delegates to see what each path implied before deciding what to demand from them.',{4:3,5:2,7:1}]],'speech'],
+ ['Leading by example','How would you get to the climate summit?',
+  'A student climate delegation can fly to a UN meeting and spend most of the week with negotiators, or take the lower-emissions route and arrive after some meetings have happened. Its travel decision will be public, and the group also wants officials to listen to its case for bigger cuts.',
+  'What would you do?',[
+   ['Take the lower-emissions route yourself, even if you miss some of the people you hoped to persuade.','You planned around the cuts you want others to make and accepted less access at the summit.',{1:3,2:2,0:1}],
+   ['Fly with the smallest delegation needed and publish what the trip is meant to achieve, accepting that some supporters will see it as inconsistent.','You kept access to decision-makers while limiting the size of the delegation.',{6:3,1:2,7:1}],
+   ['Use the travel money to help people already near the meeting take your place, even if they speak about priorities different from yours.','You gave more people access to the meeting and let them choose what to say.',{3:3,2:2,6:1}],
+   ['Join from home and compare what you can achieve remotely with what delegates have achieved in person, knowing you could miss the conversations that happen off the schedule.','You used the meeting to find out how much work really required travelling.',{5:3,4:2,7:1}]],'summit'],
+ ['After a setback','What if a new government walks away?',
+  'A change of government puts a major emitter’s participation in a climate deal in doubt. Scientists say its emissions matter to the global total. Several states and cities within that country still want to cut theirs, but they control only part of the energy system.',
+  'Where would you put most of your effort over the next year?',[
+   ['Work with the states and cities that are still committed, accepting that their authority won’t cover all the country’s emissions.','You kept a working coalition together where it could still make cuts.',{6:3,7:2,5:1}],
+   ['Build a public record of the emissions consequences and use it to pressure the national government to come back, knowing it may take longer to see any cuts.','You chose to keep the national decision and its consequences visible.',{1:3,0:2,4:1}],
+   ['Shift support to countries that will use it for cuts or protection now, accepting that it leaves the biggest gap in the deal harder to address.','You put resources where they could be used rather than waiting on one government.',{2:3,0:2,6:1}],
+   ['Test which policies make cuts in the parts of the country that can still act, even if documenting what works uses up time you could spend mobilising more places.','You invested in proof of what still worked so it could be used elsewhere later.',{5:3,4:2,7:1}]],'paris']
 ];
 
 const mean = values => values.reduce((sum,value) => sum + value,0) / values.length;
@@ -379,7 +381,7 @@ function topDecisions(deviations,limit) {
 const byId = id => document.getElementById(id);
 const screenIds = ['welcome','game','result'];
 const letters = 'ABCD';
-const storageKey = 'guardians-field-notes-climate-v2';
+const storageKey = 'guardians-field-notes-tradeoffs-v3';
 const next = byId('next');
 let state;
 
@@ -545,8 +547,8 @@ function renderResult() {
     'Like Thunberg in her climate campaigning, you tended to make promises public so people could challenge delays.';
   byId('duel-detail').textContent = closeDuel ?
     'Your answers put them within two points of each other, so either could be a good match.' :
-    approach + (example === undefined ? '' : ' In “' + questions[example][1] + '”, ' +
-    questions[example][4][state.answers[example]][1].replace(/^You /,'you ').replace(/\.$/,'') + '.');
+    approach + (example === undefined ? '' : ' One of your answers shows how you put that into practice. ' +
+    questions[example][4][state.answers[example]][1]);
 
   byId('trait-list').replaceChildren(...dimensions.map(([name,caption],i) => bar(name,caption,traits[i])));
   byId('match-list').replaceChildren(...matches.map(person => bar(person.name,person.style,person.value,person.color)));
